@@ -20,6 +20,7 @@ class ThemeName(StrEnum):
     MINIMAL = "minimal"
     AURA = "aura"
     MAGAZINE = "magazine"
+    GLASS_NEOFETCH = "glass-neofetch"
 
 
 class BuiltInSection(StrEnum):
