@@ -1,0 +1,15 @@
+{% from "standard_sections.md.j2" import render_section with context %}
+<!-- Theme: plain-terminal -->
+![{{ profile.basic.name | safe_md }}]({{ assets["banner"] }})
+
+`{{ profile.basic.github_username }}@github:~$ cat README.md`
+
+# {{ profile.basic.name | safe_md }}
+{% if profile.basic.professional_title %}
+`{{ profile.basic.professional_title | safe_md }}`
+{% endif %}
+
+{% for section_id in sections %}
+{{ render_section(section_id, "## $") }}
+
+{% endfor %}
