@@ -192,6 +192,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#94a3b8",
         font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
     ),
+    ThemeName.EDITORIAL_CARD: ThemePalette(
+        bg_start="#ffffff",
+        bg_end="#f8fafc",
+        border="#cbd5e1",
+        title="#1e293b",
+        subtitle="#475569",
+        accent="#6366f1",
+        muted="#64748b",
+        font_family="Georgia, Cambria, Times New Roman, serif",
+    ),
 }
 
 
