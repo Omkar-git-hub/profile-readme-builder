@@ -562,6 +562,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#94a3b8",
         font_family="Consolas, Liberation Mono, Menlo, monospace",
     ),
+    ThemeName.AQUARIUM: ThemePalette(
+        bg_start="#082f49",
+        bg_end="#0c4a6e",
+        border="#38bdf8",
+        title="#f0f9ff",
+        subtitle="#7dd3fc",
+        accent="#0ea5e9",
+        muted="#bae6fd",
+        font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
+    ),
 }
 
 
