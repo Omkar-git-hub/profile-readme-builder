@@ -46,6 +46,7 @@ class ThemeName(StrEnum):
     OPEN_SOURCE_PROOF = "open-source-proof"
     PROJECT_SHOWCASE = "project-showcase"
     PROJECT_MAP = "project-map"
+    BLUEPRINT_CAD = "blueprint-cad"
 
 
 class BuiltInSection(StrEnum):
