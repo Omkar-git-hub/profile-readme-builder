@@ -25,7 +25,7 @@ _MINIMAL_TEMPLATE = """basic:
   bio: "Building open-source developer tools."
 
 display:
-  theme: "dark-professional"
+  theme: "aura"
 """
 
 

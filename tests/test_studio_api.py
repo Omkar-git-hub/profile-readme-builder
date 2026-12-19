@@ -46,9 +46,9 @@ def test_studio_profile_validate_save_preview_generate_export(tmp_path: Path) ->
     assert (tmp_path / "profile.yml").is_file()
 
     # Theme switch
-    theme_res = client.post("/api/theme", json={"profile": profile, "theme": "terminal"})
+    theme_res = client.post("/api/theme", json={"profile": profile, "theme": "glass-neofetch"})
     assert theme_res.status_code == 200
-    assert "<!-- Theme: terminal -->" in theme_res.json()["markdown"]
+    assert "<!-- Theme: glass-neofetch -->" in theme_res.json()["markdown"]
 
     # Section visibility & ordering
     vis_res = client.post(

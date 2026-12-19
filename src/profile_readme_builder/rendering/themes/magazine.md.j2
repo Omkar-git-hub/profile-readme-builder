@@ -1,31 +1,40 @@
 {% from "standard_sections.md.j2" import render_section with context %}
 <!-- Theme: magazine -->
-![{{ profile.basic.name | safe_md }}]({{ assets["banner"] }})
+<img src="{{ assets["banner"] }}" width="100%" alt="{{ profile.basic.name | safe_md }}: {{ (profile.basic.professional_title or 'Feature Issue') | safe_md }}" />
 
-# {{ profile.basic.name | upper | safe_md }} — FEATURE ISSUE
-{% if profile.basic.professional_title %}
-> **Cover Story:** {{ profile.basic.professional_title | safe_md }}{% if profile.basic.location %} · *{{ profile.basic.location | safe_md }}*{% endif %}
+{% if profile.basic.professional_title or profile.basic.bio %}
+> **Cover Story:** {{ (profile.basic.professional_title or "") | safe_md }}{% if profile.basic.bio %} — *{{ profile.basic.bio | safe_md }}*{% endif %}
 {% endif %}
 
-{% if featured_projects %}
-## Things I Built
-{% for project in featured_projects %}
-> **{{ project.name | safe_md }}** — {{ project.description | safe_md }}
-{% if project.technology_tags %}> *Stack:* {{ project.technology_tags | join(" · ") | safe_md }}{% endif %}
+{% if profile.projects %}
+## Things I built
+
+{% for project in profile.projects[:3] %}
+<p>{% if project.repository_url %}<a href="{{ project.repository_url }}"><strong>{{ project.name | safe_md }}</strong></a>{% else %}<strong>{{ project.name | safe_md }}</strong>{% endif %} — {{ project.description | safe_md }}{% if project.technology_tags %} <sub>({{ project.technology_tags | join(", ") | safe_md }})</sub>{% endif %}</p>
 {% endfor %}
 {% endif %}
 
----
+{% if skill_groups %}
+## Production stack
+{% for label, items in skill_groups %}
+- **{{ label }}:** {{ items | join(" · ") | safe_md }}
+{% endfor %}
+{% endif %}
 
 {% for section_id in sections %}
 {% if section_id == "github_stats" %}
 {% if profile.display.github_stats.enabled and assets.get("github_stats") %}
 ## Contribution Digest
 
-![Contribution Digest for @{{ profile.basic.github_username }}]({{ assets["github_stats"] }})
+<img src="{{ assets["github_stats"] }}" width="100%" alt="Contribution Digest for @{{ profile.basic.github_username }}" />
 {% endif %}
-{% else %}
+{% elif section_id not in ["basic", "skills", "projects", "social"] %}
 {{ render_section(section_id, "##") }}
 {% endif %}
-
 {% endfor %}
+
+{% if social_items %}
+**Elsewhere:** {% for label, url in social_items %}<a href="{{ url }}">{{ label | safe_md }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+{% endif %}
+
+<sub>Magazine · {{ profile.basic.name | safe_md }}</sub>

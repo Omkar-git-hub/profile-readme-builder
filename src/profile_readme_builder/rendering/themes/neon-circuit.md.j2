@@ -2,9 +2,15 @@
 <!-- Theme: neon-circuit -->
 <div align="center">
 
-![{{ profile.basic.name | safe_md }}]({{ assets["banner"] }})
+<img src="{{ assets["banner"] }}" width="100%" alt="{{ profile.basic.name | safe_md }} profile banner" />
+
+{% if social_items %}
+<p>{% for label, url in social_items %}<a href="{{ url }}">{{ label | safe_md }}</a>{% if not loop.last %} &nbsp;·&nbsp; {% endif %}{% endfor %}</p>
+{% endif %}
 
 </div>
+
+---
 
 ## ⚡ whoami
 
@@ -15,20 +21,85 @@ const {{ profile.basic.github_username | replace("-", "_") }} = {
 {% endif %}
 {% if profile.basic.location %}  location: "{{ profile.basic.location | safe_md }}",
 {% endif %}
+{% if profile.skills.programming_languages %}  stack: [{{ profile.skills.programming_languages | map('tojson') | join(', ') }}],
+{% endif %}
 };
 ```
 
+{% if profile.about.description or profile.basic.bio %}
+> {{ (profile.about.description or profile.basic.bio) | safe_md }}
+{% endif %}
+
+{% if skill_groups %}
 ---
+
+## ⚔️ Tech Arsenal
+
+{% for label, items in skill_groups %}
+- **{{ label }}:** {{ items | join(" · ") | safe_md }}
+{% endfor %}
+{% endif %}
+
+{% if profile.projects %}
+---
+
+## 🌌 Featured Projects
+
+<table>
+<tr>
+{% for project in profile.projects[:2] %}
+<td width="50%" valign="top">
+
+**{{ project.name | safe_md }}**
+
+{{ project.description | safe_md }}
+
+{% if project.technology_tags %}`{{ project.technology_tags | join("` · `") | safe_md }}`{% endif %}
+
+{% if project.repository_url %}<a href="{{ project.repository_url }}">Code</a>{% endif %}
+
+</td>
+{% endfor %}
+</tr>
+</table>
+{% if profile.projects | length > 2 %}
+<details>
+<summary><b>More work samples</b> &nbsp;<i>(click to expand)</i></summary>
+
+{% for project in profile.projects[2:] %}
+- **{{ project.name | safe_md }}** — {{ project.description | safe_md }}{% if project.repository_url %} · [Code]({{ project.repository_url }}){% endif %}
+{% endfor %}
+
+</details>
+{% endif %}
+{% endif %}
 
 {% for section_id in sections %}
 {% if section_id == "github_stats" %}
 {% if profile.display.github_stats.enabled and assets.get("github_stats") %}
-## ⚡ Circuit Contribution Matrix
+---
 
-![Circuit Contribution Matrix for @{{ profile.basic.github_username }}]({{ assets["github_stats"] }})
+## 📊 GitHub Stats
+
+<div align="center">
+
+<img src="{{ assets["github_stats"] }}" width="100%" alt="GitHub stats for @{{ profile.basic.github_username }}" />
+
+</div>
 {% endif %}
-{% else %}
+{% elif section_id not in ["basic", "about", "skills", "projects", "social"] %}
+---
+
 {{ render_section(section_id, "## ⚡") }}
 {% endif %}
-
 {% endfor %}
+
+---
+
+<div align="center">
+
+## 🤝 Let's Build Something Meaningful
+
+<sub>{{ profile.basic.name | safe_md }} · Neon Circuit</sub>
+
+</div>

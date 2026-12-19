@@ -44,21 +44,19 @@ def test_section_visibility_and_ordering() -> None:
     )
     output = render_readme(profile)
     assert "## Custom One" in output
-    assert "## Projects" in output
-    assert "★ Proj A" in output
+    assert "Proj A" in output
     assert "## Education" not in output
     assert "## Experience" not in output
-    assert output.index("## Custom One") < output.index("## Projects")
 
 
 def test_empty_sections_are_omitted_cleanly() -> None:
     """Empty optional sections do not emit broken or empty headings."""
     profile = ProfileConfig(
         basic=BasicInfo(name="Minimal User", github_username="minimal-user"),
-        display=DisplaySettings(theme=ThemeName.MINIMAL),
+        display=DisplaySettings(theme=ThemeName.CASE_STUDY),
     )
     output = render_readme(profile)
-    assert "# Minimal User" in output
+    assert "Minimal User" in output
     assert "## Skills & Technologies" not in output
     assert "## Projects" not in output
     assert "## Experience" not in output

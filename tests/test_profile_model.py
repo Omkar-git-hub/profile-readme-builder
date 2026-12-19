@@ -16,7 +16,7 @@ from profile_readme_builder.models import (
 def test_profile_config_minimal_defaults() -> None:
     """ProfileConfig requires only basic info and populates sensible defaults."""
     profile = ProfileConfig(basic=BasicInfo(name="Example User", github_username="example-user"))
-    assert profile.display.theme is ThemeName.DARK_PROFESSIONAL
+    assert profile.display.theme is ThemeName.AURA
     assert profile.about.heading == "About Me"
     assert profile.projects == []
     assert "basic" in profile.visible_sections()
@@ -32,7 +32,7 @@ def test_profile_config_helpers() -> None:
             ProjectItem(name="Beta", description="Second", featured=False),
         ],
         display=DisplaySettings(
-            theme=ThemeName.NEON,
+            theme=ThemeName.NEON_CIRCUIT,
             section_visibility={"education": False},
             custom_sections=[
                 CustomSection(id="certifications", title="Certifications", content="Example Cert")

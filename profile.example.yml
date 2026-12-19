@@ -101,8 +101,8 @@ social:
       url: "https://mastodon.social/@example_developer"
 
 display:
-  # Supported themes: dark-professional, light-professional, terminal, neon, minimal
-  theme: "dark-professional"
+  # Supported themes: aura, magazine, glass-neofetch, neon-circuit, case-study
+  theme: "aura"
 
   section_visibility:
     basic: true

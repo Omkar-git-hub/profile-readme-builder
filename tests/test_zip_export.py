@@ -17,7 +17,7 @@ def test_export_profile_zip_contents_and_integrity(tmp_path: Path) -> None:
     profile = load_profile(REPO_ROOT / "profile.example.yml")
     zip_out = tmp_path / "dist" / "profile-export.zip"
 
-    created = export_profile_zip(profile, zip_out, theme_override=ThemeName.NEON)
+    created = export_profile_zip(profile, zip_out, theme_override=ThemeName.NEON_CIRCUIT)
     assert created == zip_out.resolve()
     assert created.is_file()
 
@@ -31,7 +31,7 @@ def test_export_profile_zip_contents_and_integrity(tmp_path: Path) -> None:
         assert not any(name.startswith(".venv") or name.endswith("profile.yml") for name in names)
 
         readme_text = zf.read("README.md").decode("utf-8")
-        assert "<!-- Theme: neon -->" in readme_text
+        assert "<!-- Theme: neon-circuit -->" in readme_text
         assert "assets/profile-banner.svg" in readme_text
 
 

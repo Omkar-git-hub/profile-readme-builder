@@ -73,7 +73,7 @@ def assert_v2_theme(theme: ThemeName, tmp_path: Path, expected_marker: str) -> N
     ("theme", "marker"),
     [
         (ThemeName.AURA, "AN EDITORIAL PROFILE"),
-        (ThemeName.MAGAZINE, "FEATURE ISSUE"),
+        (ThemeName.MAGAZINE, "Things I built"),
         (ThemeName.GLASS_NEOFETCH, "@github"),
         (ThemeName.NEON_CIRCUIT, "whoami"),
         (ThemeName.CASE_STUDY, "Case Study"),
