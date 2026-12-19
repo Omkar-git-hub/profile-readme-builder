@@ -1,0 +1,24 @@
+{% from "standard_sections.md.j2" import render_section with context %}
+<!-- Theme: project-map -->
+![{{ profile.basic.name | safe_md }}]({{ assets["banner"] }})
+
+# 🗺️ {{ profile.basic.name | safe_md }} — Project Map
+{% if profile.basic.professional_title %}
+**{{ profile.basic.professional_title | safe_md }}** · *Project Navigation & Index*
+{% endif %}
+
+{% if profile.projects %}
+## Project Directory
+| Project | Featured | Tags |
+| --- | --- | --- |
+{% for project in profile.projects %}
+| **{{ project.name | safe_md }}** | {{ "★" if project.featured else "—" }} | {{ project.technology_tags | join(", ") | safe_md }} |
+{% endfor %}
+{% endif %}
+
+---
+
+{% for section_id in sections %}
+{{ render_section(section_id, "##") }}
+
+{% endfor %}
