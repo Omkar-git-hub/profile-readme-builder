@@ -1,0 +1,18 @@
+{% from "standard_sections.md.j2" import render_section with context %}
+<!-- Theme: student -->
+![{{ profile.basic.name | safe_md }}]({{ assets["banner"] }})
+
+# 🎓 {{ profile.basic.name | safe_md }}
+{% if profile.basic.professional_title %}
+*{{ profile.basic.professional_title | safe_md }}*
+{% endif %}
+{% if profile.education %}
+**Studying:** {{ profile.education[0].degree | safe_md }}{% if profile.education[0].field_of_study %} in {{ profile.education[0].field_of_study | safe_md }}{% endif %} @ {{ profile.education[0].institution | safe_md }}
+{% endif %}
+
+---
+
+{% for section_id in sections %}
+{{ render_section(section_id, "##") }}
+
+{% endfor %}
