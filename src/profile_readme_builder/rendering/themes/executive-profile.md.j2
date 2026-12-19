@@ -1,0 +1,18 @@
+{% from "standard_sections.md.j2" import render_section with context %}
+<!-- Theme: executive-profile -->
+![{{ profile.basic.name | safe_md }}]({{ assets["banner"] }})
+
+# {{ profile.basic.name | safe_md }}
+{% if profile.basic.professional_title %}
+### {{ profile.basic.professional_title | safe_md }}
+{% endif %}
+{% if profile.basic.introduction %}
+> {{ profile.basic.introduction | safe_md }}
+{% endif %}
+
+---
+
+{% for section_id in sections %}
+{{ render_section(section_id, "##") }}
+
+{% endfor %}
