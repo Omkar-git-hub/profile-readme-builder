@@ -44,6 +44,7 @@ class ThemeName(StrEnum):
     OPEN_SOURCE_MAINTAINER = "open-source-maintainer"
     OSS_BUILDER = "oss-builder"
     OPEN_SOURCE_PROOF = "open-source-proof"
+    PROJECT_SHOWCASE = "project-showcase"
 
 
 class BuiltInSection(StrEnum):
