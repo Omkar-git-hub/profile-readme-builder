@@ -1,0 +1,17 @@
+{% from "standard_sections.md.j2" import render_section with context %}
+<!-- Theme: arcade-cabinet -->
+![{{ profile.basic.name | safe_md }}]({{ assets["banner"] }})
+
+```text
++==========================================================+
+|  INSERT COIN  |  HIGH SCORE: {{ profile.basic.github_username | upper }}
+|  PLAYER       |  {{ profile.basic.name | safe_md }}
+{% if profile.basic.professional_title %}|  SPECIALTY    |  {{ profile.basic.professional_title | safe_md }}
+{% endif %}
++==========================================================+
+```
+
+{% for section_id in sections %}
+{{ render_section(section_id, "## ▸") }}
+
+{% endfor %}

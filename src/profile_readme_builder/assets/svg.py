@@ -392,6 +392,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#c4b5fd",
         font_family="Consolas, Liberation Mono, Menlo, monospace",
     ),
+    ThemeName.ARCADE_CABINET: ThemePalette(
+        bg_start="#090d16",
+        bg_end="#1f1235",
+        border="#ff007f",
+        title="#00f5d4",
+        subtitle="#ffbe0b",
+        accent="#ff007f",
+        muted="#a5b4fc",
+        font_family="Consolas, Liberation Mono, Menlo, monospace",
+    ),
 }
 
 
