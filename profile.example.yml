@@ -1,0 +1,143 @@
+# ==============================================================================
+# EXAMPLE PROFILE CONFIGURATION (profile.example.yml)
+# ==============================================================================
+# Copy this file to `profile.yml` and replace the example values below with
+# your own details. Do NOT commit personal secrets or tokens here.
+#
+# Validate your configuration with:
+#   python -m profile_readme_builder.loader profile.example.yml
+# ==============================================================================
+
+basic:
+  name: "Example Developer"
+  github_username: "example-developer"
+  professional_title: "Software Engineer & Open-Source Maintainer"
+  bio: "Building reliable developer tools and local-first software."
+  location: "Example City, Remote"
+  avatar_url: "https://avatars.githubusercontent.com/u/583231?v=4"
+  introduction: "Hello! This is an example GitHub profile configuration demonstrating all supported fields."
+
+about:
+  heading: "About Me"
+  description: "I enjoy designing clean architectures, automating workflows, and contributing to open-source tooling."
+  custom_content: "Currently exploring Python 3.12+ typing, static analysis, and developer experience."
+
+skills:
+  programming_languages:
+    - "Python"
+    - "TypeScript"
+    - "Go"
+  frameworks:
+    - "FastAPI"
+    - "Typer"
+  libraries:
+    - "Pydantic"
+    - "Jinja2"
+  tools:
+    - "Git"
+    - "Ruff"
+    - "pytest"
+  platforms:
+    - "GitHub Actions"
+    - "Linux"
+  databases:
+    - "PostgreSQL"
+    - "SQLite"
+  technologies:
+    - "Docker"
+    - "REST APIs"
+
+projects:
+  - name: "Example CLI Toolkit"
+    description: "A modular command-line utility for automating local developer workflows."
+    repository_url: "https://github.com/example-developer/example-cli-toolkit"
+    demo_url: "https://example.dev/cli-toolkit"
+    technology_tags:
+      - "Python"
+      - "Typer"
+      - "Pydantic"
+    featured: true
+
+  - name: "Example Static Site Generator"
+    description: "Lightweight Markdown-to-HTML generator with customizable themes."
+    repository_url: "https://github.com/example-developer/example-ssg"
+    demo_url: "https://example.dev/ssg"
+    technology_tags:
+      - "Python"
+      - "Jinja2"
+    featured: false
+
+experience:
+  - role: "Senior Software Engineer (Example)"
+    organization: "Example Tech Corp"
+    description: "Designing backend services, internal developer platforms, and CI/CD pipelines."
+    start_date: "2023-01"
+    current_position: true
+    organization_url: "https://example.com"
+
+  - role: "Software Engineer (Example)"
+    organization: "Example Labs"
+    description: "Built data validation libraries and automated testing frameworks."
+    start_date: "2020-06"
+    end_date: "2022-12"
+    current_position: false
+    organization_url: "https://example.org"
+
+education:
+  - institution: "Example University"
+    degree: "Bachelor of Science"
+    field_of_study: "Computer Science"
+    start_date: "2016"
+    end_date: "2020"
+    description: "Focused on software engineering, compilers, and distributed systems."
+
+social:
+  github: "https://github.com/example-developer"
+  linkedin: "https://www.linkedin.com/in/example-developer"
+  portfolio: "https://example.dev"
+  personal_website: "https://blog.example.dev"
+  custom_links:
+    - label: "Mastodon"
+      url: "https://mastodon.social/@example_developer"
+
+display:
+  # Supported themes: dark-professional, light-professional, terminal, neon, minimal
+  theme: "dark-professional"
+
+  section_visibility:
+    basic: true
+    about: true
+    skills: true
+    projects: true
+    experience: true
+    education: true
+    github_stats: true
+    social: true
+    community: true
+
+  section_ordering:
+    - "basic"
+    - "about"
+    - "skills"
+    - "projects"
+    - "experience"
+    - "education"
+    - "community"
+    - "github_stats"
+    - "social"
+
+  github_stats:
+    enabled: true
+    show_stars: true
+    show_forks: true
+    show_languages: true
+    show_contributions: true
+    show_streak: false
+    max_languages: 6
+
+  custom_sections:
+    - id: "community"
+      title: "Community & Talks (Example)"
+      content: "Speaker at local open-source meetups and maintainer of example community templates."
+      enabled: true
+      order: 1
