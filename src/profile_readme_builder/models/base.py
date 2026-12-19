@@ -34,6 +34,7 @@ class ThemeName(StrEnum):
     EDITORIAL_MAGAZINE = "editorial-magazine"
     MAGAZINE = "magazine"
     MONOSPACE_CV = "monospace-cv"
+    ENGINEER = "engineer"
 
 
 class BuiltInSection(StrEnum):
