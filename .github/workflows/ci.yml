@@ -1,0 +1,79 @@
+name: CI Quality Gates
+
+on:
+  pull_request:
+    branches:
+      - main
+      - develop
+      - "phase/*"
+  push:
+    branches:
+      - develop
+      - "phase/*"
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-validate:
+    name: Lint, Syntax & YAML Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Ruff lint check
+        run: ruff check .
+
+      - name: Ruff format check
+        run: ruff format --check .
+
+      - name: Python syntax validation
+        run: python -m compileall -q src tests
+
+      - name: Safe YAML validation
+        run: |
+          python -c "
+          import pathlib, yaml
+          for path in sorted(pathlib.Path('.').rglob('*.yml')) + sorted(pathlib.Path('.').rglob('*.yaml')):
+              if '.venv' in path.parts:
+                  continue
+              with path.open('r', encoding='utf-8') as f:
+                  yaml.safe_load(f)
+              print(f'Valid YAML: {path}')
+          "
+
+  test:
+    name: Tests (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12", "3.13"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run pytest
+        run: pytest
