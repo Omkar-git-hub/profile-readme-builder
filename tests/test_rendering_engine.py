@@ -85,7 +85,7 @@ def test_generate_profile_writes_readme_and_relative_svg_assets(tmp_path: Path) 
 
     assert result.readme_path == tmp_path / "README.md"
     assert result.readme_path.is_file()
-    assert (tmp_path / "assets" / "profile-banner.svg").is_file()
-    assert (tmp_path / "assets" / "github-stats.svg").is_file()
-    assert "assets/profile-banner.svg" in result.readme_content
-    assert "assets/github-stats.svg" in result.readme_content
+    assert (tmp_path / "assets" / "aura-hero.svg").is_file()
+    assert (tmp_path / "assets" / "aura-snake.svg").is_file()
+    assert "assets/aura-hero.svg" in result.readme_content
+    assert "assets/aura-snake.svg" in result.readme_content

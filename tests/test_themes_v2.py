@@ -24,8 +24,7 @@ def assert_v2_theme(theme: ThemeName, tmp_path: Path, expected_marker: str) -> N
     assert f"<!-- Theme: {theme.value} -->" in rendered
     assert expected_marker in rendered
     assert "Example Developer" in rendered
-    assert "assets/profile-banner.svg" in rendered
-    assert "assets/github-stats.svg" in rendered
+    assert "assets/" in rendered
 
     minimal = ProfileConfig(
         basic=BasicInfo(
@@ -60,27 +59,28 @@ def assert_v2_theme(theme: ThemeName, tmp_path: Path, expected_marker: str) -> N
     assert cli_res.exit_code == 0
     assert (out_dir / "README.md").is_file()
     assert (out_dir / "assets" / "profile-banner.svg").is_file()
-    assert (out_dir / "assets" / "github-stats.svg").is_file()
 
     client = TestClient(create_app(workspace_dir=tmp_path))
     prof_payload = client.get("/api/profile").json()["profile"]
     api_res = client.post("/api/theme", json={"profile": prof_payload, "theme": theme.value})
     assert api_res.status_code == 200
     assert f"<!-- Theme: {theme.value} -->" in api_res.json()["markdown"]
+    assert api_res.json()["assets_svg"]
 
 
 @pytest.mark.parametrize(
     ("theme", "marker"),
     [
-        (ThemeName.AURA, "AN EDITORIAL PROFILE"),
-        (ThemeName.MAGAZINE, "Things I built"),
-        (ThemeName.GLASS_NEOFETCH, "@github"),
-        (ThemeName.NEON_CIRCUIT, "whoami"),
-        (ThemeName.CASE_STUDY, "Case Study"),
+        (ThemeName.AURA, "assets/aura-hero.svg"),
+        (ThemeName.MAGAZINE, "assets/mag-cover.svg"),
+        (ThemeName.GLASS_NEOFETCH, "assets/glass-neofetch.svg"),
+        (ThemeName.NEON_CIRCUIT, "assets/neon-hero.svg"),
+        (ThemeName.CASE_STUDY, "assets/case-hero.svg"),
     ],
 )
 def test_v2_themes(theme: ThemeName, marker: str, tmp_path: Path) -> None:
     """Each ProfileForge 2.0 theme renders cleanly across engine, CLI, and Studio."""
+    assert len(list(ThemeName)) == 5
     assert_v2_theme(theme, tmp_path, marker)
 
 

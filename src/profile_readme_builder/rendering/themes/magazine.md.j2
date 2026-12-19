@@ -1,32 +1,23 @@
 {% from "standard_sections.md.j2" import render_section with context %}
 <!-- Theme: magazine -->
-<img src="{{ assets["banner"] }}" width="100%" alt="{{ profile.basic.name | safe_md }}: {{ (profile.basic.professional_title or 'Feature Issue') | safe_md }}" />
-
-{% if profile.basic.professional_title or profile.basic.bio %}
-> **Cover Story:** {{ (profile.basic.professional_title or "") | safe_md }}{% if profile.basic.bio %} — *{{ profile.basic.bio | safe_md }}*{% endif %}
-{% endif %}
+<img src="assets/mag-cover.svg" width="100%" alt="{{ profile.basic.name | safe_md }}: {{ (profile.basic.professional_title or 'Magazine') | safe_md }}" />
 
 {% if profile.projects %}
-## Things I built
+<img src="assets/mag-shelf.svg" width="100%" alt="Things I built" />
 
-{% for project in profile.projects[:3] %}
-<p>{% if project.repository_url %}<a href="{{ project.repository_url }}"><strong>{{ project.name | safe_md }}</strong></a>{% else %}<strong>{{ project.name | safe_md }}</strong>{% endif %} — {{ project.description | safe_md }}{% if project.technology_tags %} <sub>({{ project.technology_tags | join(", ") | safe_md }})</sub>{% endif %}</p>
+{% for project in profile.projects[:4] %}
+{% if project.repository_url %}<a href="{{ project.repository_url }}">{% endif %}<img src="assets/mag-case-{{ loop.index0 }}.svg" width="100%" alt="{{ project.name | safe_md }}: {{ project.description | safe_md }}" />{% if project.repository_url %}</a>{% endif %}
 {% endfor %}
 {% endif %}
 
 {% if skill_groups %}
-## Production stack
-{% for label, items in skill_groups %}
-- **{{ label }}:** {{ items | join(" · ") | safe_md }}
-{% endfor %}
+<img src="assets/mag-langs.svg" width="100%" alt="Most used: {% for label, items in skill_groups %}{{ items | join(', ') | safe_md }}{% if not loop.last %}, {% endif %}{% endfor %}" />
 {% endif %}
 
 {% for section_id in sections %}
 {% if section_id == "github_stats" %}
 {% if profile.display.github_stats.enabled and assets.get("github_stats") %}
-## Contribution Digest
-
-<img src="{{ assets["github_stats"] }}" width="100%" alt="Contribution Digest for @{{ profile.basic.github_username }}" />
+<img src="{{ assets["github_stats"] }}" width="100%" alt="Contribution stats for @{{ profile.basic.github_username }}" />
 {% endif %}
 {% elif section_id not in ["basic", "skills", "projects", "social"] %}
 {{ render_section(section_id, "##") }}

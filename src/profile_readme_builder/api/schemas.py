@@ -62,6 +62,7 @@ class PreviewResponse(BaseModel):
     theme: str
     banner_svg: str
     stats_svg: str | None = None
+    assets_svg: dict[str, str] = Field(default_factory=dict)
 
 
 class GenerateResponse(BaseModel):

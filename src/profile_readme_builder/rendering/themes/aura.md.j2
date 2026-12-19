@@ -4,15 +4,17 @@
 
 <p><sub>AN EDITORIAL PROFILE · {{ profile.basic.github_username | upper }}</sub></p>
 
-<img src="{{ assets["banner"] }}" width="100%" alt="{{ profile.basic.name | safe_md }} profile banner" />
+<img src="assets/aura-hero.svg" width="100%" alt="{{ profile.basic.name | safe_md }} cinematic profile scene" />
 
-# {{ profile.basic.name | safe_md }}
+<img src="assets/aura-wordmark.svg" width="100%" alt="{{ profile.basic.name | safe_md }} animated ASCII name" />
+
 {% if profile.basic.professional_title or profile.basic.location %}
 <p><strong>{{ (profile.basic.professional_title or "") | safe_md }}</strong>{% if profile.basic.professional_title and profile.basic.location %} · {% endif %}{{ (profile.basic.location or "") | safe_md }}</p>
 {% endif %}
 {% if profile.basic.bio %}
 <p>{{ profile.basic.bio | safe_md }}</p>
 {% endif %}
+
 {% if social_items %}
 <p>{% for label, url in social_items %}<a href="{{ url }}">{{ label | safe_md }}</a>{% if not loop.last %} &nbsp;·&nbsp; {% endif %}{% endfor %}</p>
 {% endif %}
@@ -23,23 +25,34 @@
 <table width="100%" style="display:table;width:100%;table-layout:fixed;">
 <tr>
 <td width="58%" valign="top"><h2>The point of view</h2>{% if profile.about.description or profile.basic.introduction %}<blockquote>{{ (profile.about.description or profile.basic.introduction) | safe_md }}</blockquote>{% endif %}{% if profile.about.custom_content %}<p><sub>{{ profile.about.custom_content | safe_md }}</sub></p>{% endif %}</td>
-<td width="42%" valign="top"><p><code>PROFILE</code></p><p><sub>HANDLE · @{{ profile.basic.github_username }}{% if profile.basic.professional_title %}<br />ROLE · {{ profile.basic.professional_title | safe_md }}{% endif %}{% if profile.basic.location %}<br />BASED · {{ profile.basic.location | safe_md }}{% endif %}{% if profile.skills.programming_languages %}<br />FOCUS · {{ profile.skills.programming_languages[0] | safe_md }}{% endif %}</sub></p></td>
+<td width="42%" valign="top"><p><code>PROFILE</code></p><p><sub>{% if profile.basic.professional_title %}ROLE · {{ profile.basic.professional_title | safe_md }}<br />{% endif %}{% if profile.basic.location %}BASED · {{ profile.basic.location | safe_md }}<br />{% endif %}{% if profile.skills.programming_languages %}FOCUS · {{ profile.skills.programming_languages[0] | safe_md }}{% endif %}</sub></p><p><strong>{{ profile.projects | length }}</strong> projects</p></td>
 </tr>
 </table>
+
+<p align="center"><sub>─────── ◇ ───────</sub></p>
+
+<h2>In the current cut</h2>
+
+<img src="assets/aura-highlights.svg" width="100%" alt="{{ profile.basic.name | safe_md }} cinematic highlights" />
+
+<p align="center"><sub>The ideas, experiments, and decisions moving the work forward.</sub></p>
 
 {% if skill_groups %}
 <p align="center"><sub>─────── ◇ ───────</sub></p>
 
 <h2>Production palette</h2>
-{% for label, items in skill_groups %}
-<p><strong>{{ label }}:</strong> {{ items | join(" · ") | safe_md }}</p>
-{% endfor %}
+
+<img src="assets/aura-stack.svg" width="100%" alt="{{ profile.basic.name | safe_md }} technology stack" />
+
+<p align="center"><sub>{% for label, items in skill_groups %}{{ items | join(" · ") | safe_md }}{% if not loop.last %} · {% endif %}{% endfor %}</sub></p>
 {% endif %}
 
 {% if profile.projects %}
 <p align="center"><sub>─────── ◇ ───────</sub></p>
 
 <h2>Featured reel</h2>
+
+<img src="assets/aura-projects.svg" width="100%" alt="{{ profile.basic.name | safe_md }} cinematic project reel" />
 
 <table width="100%">
 <tr>
@@ -50,16 +63,20 @@
 </table>
 {% endif %}
 
-{% for section_id in sections %}
-{% if section_id == "github_stats" %}
-{% if profile.display.github_stats.enabled and assets.get("github_stats") %}
+{% if profile.display.is_section_visible("github_stats") and profile.display.github_stats.enabled %}
 <p align="center"><sub>─────── ◇ ───────</sub></p>
 
 <h2>Contribution trail</h2>
 
-<img src="{{ assets["github_stats"] }}" width="100%" alt="{{ profile.basic.name | safe_md }} contribution trail" />
+<img src="assets/aura-snake.svg" width="100%" alt="{{ profile.basic.name | safe_md }} contribution snake" />
+
+<h2>Play the next move</h2>
+
+<img src="assets/aura-chess.svg" width="100%" alt="{{ profile.basic.name | safe_md }} chess replay" />
 {% endif %}
-{% elif section_id not in ["basic", "about", "skills", "projects", "social"] %}
+
+{% for section_id in sections %}
+{% if section_id not in ["basic", "about", "skills", "projects", "social", "github_stats"] %}
 <p align="center"><sub>─────── ◇ ───────</sub></p>
 
 {{ render_section(section_id, "##") }}
@@ -72,6 +89,8 @@
 <p><sub>THE NEXT SCENE</sub></p>
 
 <h2>Keep the story moving</h2>
+
+<p>I enjoy working with people who care about the details, share the context, and ship something useful.</p>
 
 {% if social_items %}
 <p>{% for label, url in social_items %}<a href="{{ url }}">{{ label | safe_md }}</a>{% if not loop.last %} &nbsp;·&nbsp; {% endif %}{% endfor %}</p>

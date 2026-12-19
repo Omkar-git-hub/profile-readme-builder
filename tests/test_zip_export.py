@@ -26,13 +26,13 @@ def test_export_profile_zip_contents_and_integrity(tmp_path: Path) -> None:
         names = set(zf.namelist())
         assert "README.md" in names
         assert "EXPORT_INSTRUCTIONS.md" in names
-        assert "assets/profile-banner.svg" in names
-        assert "assets/github-stats.svg" in names
+        assert "assets/neon-hero.svg" in names
+        assert "assets/neon-stats.svg" in names
         assert not any(name.startswith(".venv") or name.endswith("profile.yml") for name in names)
 
         readme_text = zf.read("README.md").decode("utf-8")
         assert "<!-- Theme: neon-circuit -->" in readme_text
-        assert "assets/profile-banner.svg" in readme_text
+        assert "assets/neon-hero.svg" in readme_text
 
 
 def test_safe_arcname_rejects_traversal_and_absolute_paths() -> None:
