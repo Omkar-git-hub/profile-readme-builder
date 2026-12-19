@@ -81,6 +81,7 @@ def _assert_template_works(theme: ThemeName, tmp_path: Path) -> None:
         ThemeName.EVERYTHING_HUB,
         ThemeName.EDITORIAL_CARD,
         ThemeName.EDITORIAL_MAGAZINE,
+        ThemeName.MAGAZINE,
     ],
 )
 def test_phase5_templates(theme: ThemeName, tmp_path: Path) -> None:
