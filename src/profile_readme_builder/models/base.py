@@ -50,6 +50,7 @@ class ThemeName(StrEnum):
     PLAIN_TERMINAL = "plain-terminal"
     HACKER_TERMINAL = "hacker-terminal"
     RETRO_GAMER = "retro-gamer"
+    ARCADE_CABINET = "arcade-cabinet"
 
 
 class BuiltInSection(StrEnum):
