@@ -422,6 +422,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#94b0c2",
         font_family="Consolas, Liberation Mono, Menlo, monospace",
     ),
+    ThemeName.MINECRAFT: ThemePalette(
+        bg_start="#3b2f2f",
+        bg_end="#1f3b1f",
+        border="#5cb85c",
+        title="#ffffff",
+        subtitle="#a3e635",
+        accent="#4ade80",
+        muted="#d6d3d1",
+        font_family="Consolas, Liberation Mono, Menlo, monospace",
+    ),
 }
 
 
