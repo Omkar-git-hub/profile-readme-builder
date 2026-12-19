@@ -19,6 +19,7 @@ class ThemeName(StrEnum):
     NEON = "neon"
     MINIMAL = "minimal"
     RECRUITER_READY = "recruiter-ready"
+    DEVELOPER_PORTFOLIO = "developer-portfolio"
 
 
 class BuiltInSection(StrEnum):
