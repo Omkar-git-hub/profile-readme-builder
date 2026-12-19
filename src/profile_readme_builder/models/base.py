@@ -43,6 +43,7 @@ class ThemeName(StrEnum):
     COMPETITIVE_PROGRAMMER = "competitive-programmer"
     OPEN_SOURCE_MAINTAINER = "open-source-maintainer"
     OSS_BUILDER = "oss-builder"
+    OPEN_SOURCE_PROOF = "open-source-proof"
 
 
 class BuiltInSection(StrEnum):
