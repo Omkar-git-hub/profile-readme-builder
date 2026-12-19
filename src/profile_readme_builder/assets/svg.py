@@ -412,6 +412,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#c4b5fd",
         font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
     ),
+    ThemeName.PIXEL_RPG_HUD: ThemePalette(
+        bg_start="#1a1c2c",
+        bg_end="#29366f",
+        border="#ffcd75",
+        title="#f4f4f4",
+        subtitle="#a7f070",
+        accent="#ef7d57",
+        muted="#94b0c2",
+        font_family="Consolas, Liberation Mono, Menlo, monospace",
+    ),
 }
 
 

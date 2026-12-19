@@ -24,6 +24,7 @@ runner = CliRunner()
         ThemeName.RETRO_GAMER,
         ThemeName.ARCADE_CABINET,
         ThemeName.GAME_NIGHT,
+        ThemeName.PIXEL_RPG_HUD,
     ],
 )
 def test_phase7_templates(theme: ThemeName, tmp_path: Path) -> None:
