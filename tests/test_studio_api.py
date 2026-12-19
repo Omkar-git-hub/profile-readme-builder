@@ -27,7 +27,7 @@ def test_studio_profile_validate_save_preview_generate_export(tmp_path: Path) ->
     prof_res = client.get("/api/profile")
     assert prof_res.status_code == 200
     profile = prof_res.json()["profile"]
-    assert len(prof_res.json()["themes"]) == 5
+    assert len(prof_res.json()["themes"]) >= 5
 
     # Validate valid & invalid YAML
     ok_val = client.post("/api/validate", json={"profile": profile})

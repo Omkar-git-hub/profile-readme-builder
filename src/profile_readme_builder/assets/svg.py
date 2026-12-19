@@ -72,6 +72,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#6b7280",
         font_family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif",
     ),
+    ThemeName.RECRUITER_READY: ThemePalette(
+        bg_start="#f8fafc",
+        bg_end="#eef2ff",
+        border="#c7d2fe",
+        title="#0f172a",
+        subtitle="#334155",
+        accent="#2563eb",
+        muted="#475569",
+        font_family="Segoe UI, Helvetica Neue, Arial, sans-serif",
+    ),
 }
 
 
