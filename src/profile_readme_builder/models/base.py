@@ -29,6 +29,7 @@ class ThemeName(StrEnum):
     CASE_STUDY = "case-study"
     CASE_FILE = "case-file"
     FRONT_PAGE = "front-page"
+    EVERYTHING_HUB = "everything-hub"
 
 
 class BuiltInSection(StrEnum):

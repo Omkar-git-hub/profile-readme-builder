@@ -182,6 +182,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#57534e",
         font_family="Georgia, Cambria, Times New Roman, serif",
     ),
+    ThemeName.EVERYTHING_HUB: ThemePalette(
+        bg_start="#090d16",
+        bg_end="#111827",
+        border="#06b6d4",
+        title="#ecfeff",
+        subtitle="#a5f3fc",
+        accent="#06b6d4",
+        muted="#94a3b8",
+        font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
+    ),
 }
 
 
