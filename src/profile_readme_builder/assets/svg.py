@@ -572,6 +572,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#bae6fd",
         font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
     ),
+    ThemeName.CYBER_BLUE: ThemePalette(
+        bg_start="#020617",
+        bg_end="#0f172a",
+        border="#00d8ff",
+        title="#e0f2fe",
+        subtitle="#38bdf8",
+        accent="#00d8ff",
+        muted="#7dd3fc",
+        font_family="Consolas, Liberation Mono, Menlo, monospace",
+    ),
 }
 
 
