@@ -102,6 +102,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#be185d",
         font_family="Georgia, Cambria, Times New Roman, serif",
     ),
+    ThemeName.CREATIVE_DEVELOPER: ThemePalette(
+        bg_start="#111827",
+        bg_end="#1f2937",
+        border="#a78bfa",
+        title="#f9fafb",
+        subtitle="#ddd6fe",
+        accent="#8b5cf6",
+        muted="#9ca3af",
+        font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
+    ),
 }
 
 
