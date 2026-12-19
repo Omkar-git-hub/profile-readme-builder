@@ -262,6 +262,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#94a3b8",
         font_family="Consolas, Liberation Mono, Menlo, monospace",
     ),
+    ThemeName.DEVOPS_ENGINEER: ThemePalette(
+        bg_start="#0c1222",
+        bg_end="#162032",
+        border="#f59e0b",
+        title="#fffbeb",
+        subtitle="#fde68a",
+        accent="#f59e0b",
+        muted="#94a3b8",
+        font_family="Consolas, Liberation Mono, Menlo, monospace",
+    ),
 }
 
 
