@@ -56,6 +56,7 @@ class ThemeName(StrEnum):
     MINECRAFT = "minecraft"
     MARIO = "mario"
     VALORANT = "valorant"
+    BATMAN = "batman"
 
 
 class BuiltInSection(StrEnum):

@@ -452,6 +452,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#768079",
         font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
     ),
+    ThemeName.BATMAN: ThemePalette(
+        bg_start="#09090b",
+        bg_end="#18181b",
+        border="#eab308",
+        title="#fef08a",
+        subtitle="#facc15",
+        accent="#eab308",
+        muted="#a1a1aa",
+        font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
+    ),
 }
 
 
