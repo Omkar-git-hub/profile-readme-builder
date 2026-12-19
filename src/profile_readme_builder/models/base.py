@@ -36,6 +36,7 @@ class ThemeName(StrEnum):
     MONOSPACE_CV = "monospace-cv"
     ENGINEER = "engineer"
     FRONTEND_DEVELOPER = "frontend-developer"
+    BACKEND_DEVELOPER = "backend-developer"
 
 
 class BuiltInSection(StrEnum):
