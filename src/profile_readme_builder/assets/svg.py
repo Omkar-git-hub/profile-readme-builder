@@ -532,6 +532,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#94a3b8",
         font_family="Consolas, Liberation Mono, Menlo, monospace",
     ),
+    ThemeName.ACHIEVEMENT_SHELF: ThemePalette(
+        bg_start="#1e1b4b",
+        bg_end="#312e81",
+        border="#fbbf24",
+        title="#fef3c7",
+        subtitle="#fde68a",
+        accent="#f59e0b",
+        muted="#c4b5fd",
+        font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
+    ),
 }
 
 
