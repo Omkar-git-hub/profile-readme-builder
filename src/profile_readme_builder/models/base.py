@@ -28,6 +28,7 @@ class ThemeName(StrEnum):
     RESUME_README = "resume-readme"
     CASE_STUDY = "case-study"
     CASE_FILE = "case-file"
+    FRONT_PAGE = "front-page"
 
 
 class BuiltInSection(StrEnum):
