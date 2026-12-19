@@ -20,6 +20,7 @@ class ThemeName(StrEnum):
     MINIMAL = "minimal"
     RECRUITER_READY = "recruiter-ready"
     DEVELOPER_PORTFOLIO = "developer-portfolio"
+    CREATIVE_PORTFOLIO = "creative-portfolio"
 
 
 class BuiltInSection(StrEnum):
