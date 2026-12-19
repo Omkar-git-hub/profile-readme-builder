@@ -222,6 +222,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#c2410c",
         font_family="Georgia, Cambria, Times New Roman, serif",
     ),
+    ThemeName.MONOSPACE_CV: ThemePalette(
+        bg_start="#111827",
+        bg_end="#111827",
+        border="#6b7280",
+        title="#f9fafb",
+        subtitle="#d1d5db",
+        accent="#9ca3af",
+        muted="#6b7280",
+        font_family="Consolas, Liberation Mono, Menlo, monospace",
+    ),
 }
 
 
