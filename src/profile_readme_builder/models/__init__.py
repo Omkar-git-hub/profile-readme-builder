@@ -13,6 +13,13 @@ from profile_readme_builder.models.base import (
 )
 from profile_readme_builder.models.basic import AboutSection, BasicInfo
 from profile_readme_builder.models.career import EducationItem, ExperienceItem
+from profile_readme_builder.models.display import (
+    CustomLink,
+    CustomSection,
+    DisplaySettings,
+    GitHubStatsSettings,
+    SocialLinks,
+)
 from profile_readme_builder.models.portfolio import ProjectItem, SkillsConfig
 
 __all__ = [
@@ -20,8 +27,12 @@ __all__ = [
     "BasicInfo",
     "BuiltInSection",
     "CleanStrList",
+    "CustomLink",
+    "CustomSection",
+    "DisplaySettings",
     "EducationItem",
     "ExperienceItem",
+    "GitHubStatsSettings",
     "GitHubUsername",
     "NonEmptyStr",
     "OptionalCleanStr",
@@ -30,5 +41,6 @@ __all__ = [
     "ProjectItem",
     "SafeHttpUrl",
     "SkillsConfig",
+    "SocialLinks",
     "ThemeName",
 ]
