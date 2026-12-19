@@ -61,6 +61,7 @@ class ThemeName(StrEnum):
     GAME_MODE = "game-mode"
     SNAKE_TRAIL = "snake-trail"
     SNAKE_EAT_GRAPH = "snake-eat-graph"
+    PAC_MAN_GRAPH = "pac-man-graph"
 
 
 class BuiltInSection(StrEnum):

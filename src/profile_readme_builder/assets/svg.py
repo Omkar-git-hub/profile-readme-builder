@@ -502,6 +502,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#6ee7b7",
         font_family="Consolas, Liberation Mono, Menlo, monospace",
     ),
+    ThemeName.PAC_MAN_GRAPH: ThemePalette(
+        bg_start="#090d16",
+        bg_end="#1e1b4b",
+        border="#2563eb",
+        title="#facc15",
+        subtitle="#93c5fd",
+        accent="#facc15",
+        muted="#60a5fa",
+        font_family="Consolas, Liberation Mono, Menlo, monospace",
+    ),
 }
 
 
