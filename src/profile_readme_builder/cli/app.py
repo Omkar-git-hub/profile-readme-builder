@@ -163,3 +163,36 @@ def export(
     theme_override = _resolve_theme(theme)
     zip_path = export_profile_zip(profile, output, theme_override=theme_override)
     typer.secho(f"Exported profile archive to '{zip_path}'.", fg=typer.colors.GREEN)
+
+
+@app.command()
+def studio(
+    host: Annotated[
+        str,
+        typer.Option("--host", help="Host interface to bind (defaults to localhost)."),
+    ] = "127.0.0.1",
+    port: Annotated[
+        int,
+        typer.Option("--port", "-p", help="Port for the Local Preview Studio server."),
+    ] = 8000,
+    config: Annotated[
+        Path | None,
+        typer.Option("--config", "-c", help="Optional path to profile.yml inside workspace."),
+    ] = None,
+) -> None:
+    """Launch the local web-based Preview Studio."""
+    import uvicorn
+
+    from profile_readme_builder.api import create_app
+
+    try:
+        studio_app = create_app(workspace_dir=Path.cwd(), config_path=config)
+    except PermissionError as exc:
+        typer.secho(str(exc), fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=1) from None
+
+    typer.secho(
+        f"Starting Local Preview Studio at http://{host}:{port}",
+        fg=typer.colors.GREEN,
+    )
+    uvicorn.run(studio_app, host=host, port=port, log_level="info")
