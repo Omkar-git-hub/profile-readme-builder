@@ -73,6 +73,7 @@ def assert_v2_theme(theme: ThemeName, tmp_path: Path, expected_marker: str) -> N
     ("theme", "marker"),
     [
         (ThemeName.AURA, "AN EDITORIAL PROFILE"),
+        (ThemeName.MAGAZINE, "FEATURE ISSUE"),
     ],
 )
 def test_v2_themes(theme: ThemeName, marker: str, tmp_path: Path) -> None:
