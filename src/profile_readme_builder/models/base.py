@@ -23,6 +23,7 @@ class ThemeName(StrEnum):
     CREATIVE_PORTFOLIO = "creative-portfolio"
     CREATIVE_DEVELOPER = "creative-developer"
     EXECUTIVE_PROFILE = "executive-profile"
+    FOUNDER = "founder"
 
 
 class BuiltInSection(StrEnum):
