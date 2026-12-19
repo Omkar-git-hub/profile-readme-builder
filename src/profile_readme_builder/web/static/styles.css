@@ -141,8 +141,8 @@ select, input, textarea {
 .error-list { color: #fca5a5; font-size: 0.82rem; padding-left: 1.1rem; }
 
 .preview-pane { display: flex; flex-direction: column; background: #0b1120; }
-.svg-box { margin-bottom: 1rem; }
-.svg-box svg { max-width: 100%; height: auto; border-radius: 8px; }
+.svg-box { margin: 0.45rem 0; }
+.svg-box svg { max-width: 100%; height: auto; border-radius: 8px; display: block; }
 .markdown-body {
   background: var(--panel);
   border: 1px solid var(--border);
