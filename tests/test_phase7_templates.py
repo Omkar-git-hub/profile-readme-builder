@@ -31,6 +31,7 @@ runner = CliRunner()
         ThemeName.BATMAN,
         ThemeName.STAR_WARS,
         ThemeName.GAME_MODE,
+        ThemeName.SNAKE_TRAIL,
     ],
 )
 def test_phase7_templates(theme: ThemeName, tmp_path: Path) -> None:
