@@ -68,6 +68,7 @@ class ThemeName(StrEnum):
     CHARACTER_SHEET = "character-sheet"
     PLAYABLE_SIGNAL = "playable-signal"
     AQUARIUM = "aquarium"
+    CYBER_BLUE = "cyber-blue"
 
 
 class BuiltInSection(StrEnum):

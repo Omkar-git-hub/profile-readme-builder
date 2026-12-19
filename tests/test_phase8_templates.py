@@ -25,6 +25,7 @@ runner = CliRunner()
         ThemeName.CHARACTER_SHEET,
         ThemeName.PLAYABLE_SIGNAL,
         ThemeName.AQUARIUM,
+        ThemeName.CYBER_BLUE,
     ],
 )
 def test_phase8_templates(theme: ThemeName, tmp_path: Path) -> None:
