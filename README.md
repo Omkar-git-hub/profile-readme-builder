@@ -2,23 +2,17 @@
 
 A local-first, forkable, open-source GitHub Profile README Builder configured through a single YAML file.
 
-> **Project Status — Phase 1 Complete (Foundation, Configuration & Validation)**
-> Phase 1 establishes the Python package structure, Pydantic configuration models, safe YAML loading, field-specific validation, example configuration, tests, and CI quality gates. The README generation engine, `profileforge` CLI, local preview studio, and optional GitHub API integration will be added in Phases 2–4.
+> **Project Status — Phase 2 Complete (Generation Engine, Five Themes & `profileforge` CLI)**
+> Phase 2 adds the Jinja2 README rendering engine, five themes (`dark-professional`, `light-professional`, `terminal`, `neon`, `minimal`), theme-aware SVG asset generation, safe ZIP export, and the `profileforge` CLI. The local browser preview studio and optional GitHub API integration will be added in Phases 3–4.
 
-## Features (Phase 1)
+## Features
 
 - **Single YAML source of truth** (`profile.yml`, modelled after `profile.example.yml`)
-- **Safe YAML parsing** using `yaml.safe_load`
-- **Strict Pydantic v2 models** covering:
-  - Basic information (`name`, `github_username`, `professional_title`, `bio`, `location`, `avatar_url`, `introduction`)
-  - About section (`heading`, `description`, `custom_content`)
-  - Categorized skills (`programming_languages`, `frameworks`, `libraries`, `tools`, `platforms`, `databases`, `technologies`)
-  - Projects (`name`, `description`, `repository_url`, `demo_url`, `technology_tags`, `featured`)
-  - Experience & Education entries with date consistency checks
-  - Social links (`github`, `linkedin`, `portfolio`, `personal_website`, `custom_links`)
-  - Display settings (`theme`, `section_visibility`, `section_ordering`, `github_stats`, `custom_sections`)
-- **Field-specific validation errors** with dotted paths (e.g., `projects[0].repository_url`)
-- **Security-first defaults**: HTTP(S)-only URL validation, GitHub username validation, and rejection of unknown fields
+- **Safe YAML parsing & strict Pydantic v2 validation** with field-specific errors
+- **Five selectable themes**: `dark-professional`, `light-professional`, `terminal`, `neon`, `minimal`
+- **Theme-aware SVG assets** (`assets/profile-banner.svg`, `assets/github-stats.svg`) with XML escaping
+- **ZIP export** (`README.md`, `assets/*.svg`, `EXPORT_INSTRUCTIONS.md`) with path traversal protection
+- **`profileforge` CLI**: `init`, `validate`, `generate`, `preview`, `export`
 
 ## Installation
 
@@ -41,19 +35,43 @@ Install the package with development dependencies:
 pip install -e ".[dev]"
 ```
 
-## Validating a Profile Configuration
+## Quick Start (`profileforge` CLI)
 
-Copy `profile.example.yml` to `profile.yml` (gitignored by default) and edit it with your details, then validate it:
+1. Initialize your local `profile.yml` from `profile.example.yml`:
 
-```bash
-python -m profile_readme_builder profile.example.yml
-```
+   ```bash
+   profileforge init
+   ```
 
-See [docs/configuration.md](docs/configuration.md) for the full Phase 1 configuration schema.
+2. Validate your configuration:
+
+   ```bash
+   profileforge validate --config profile.yml
+   ```
+
+   *(Phase 1 module validation also remains available: `python -m profile_readme_builder profile.example.yml`.)*
+
+3. Preview Markdown locally in your terminal (optionally override theme):
+
+   ```bash
+   profileforge preview --config profile.example.yml --theme terminal
+   ```
+
+4. Generate `README.md` and SVG assets into `output/`:
+
+   ```bash
+   profileforge generate --config profile.example.yml --output-dir output
+   ```
+
+5. Export a ready-to-publish ZIP archive:
+
+   ```bash
+   profileforge export --config profile.example.yml --output output/profile-readme.zip
+   ```
+
+See [docs/configuration.md](docs/configuration.md) for the YAML schema and [docs/cli-and-themes.md](docs/cli-and-themes.md) for themes, SVG assets, ZIP export, and troubleshooting.
 
 ## Development & Quality Checks
-
-Run the test suite and Ruff checks:
 
 ```bash
 pytest
@@ -63,8 +81,8 @@ ruff format --check .
 
 ## Roadmap
 
-1. **Phase 1 — Foundation, Configuration & Validation** *(Current)*
-2. **Phase 2 — Generation Engine, Five Themes & `profileforge` CLI** *(Planned)*
+1. **Phase 1 — Foundation, Configuration & Validation** *(Complete)*
+2. **Phase 2 — Generation Engine, Five Themes & `profileforge` CLI** *(Complete)*
 3. **Phase 3 — Local Preview Studio (FastAPI + Vanilla JS)** *(Planned)*
 4. **Phase 4 — Optional GitHub Integration, Actions & Release** *(Planned)*
 
