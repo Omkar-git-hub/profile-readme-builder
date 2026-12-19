@@ -12,6 +12,7 @@ from profile_readme_builder.models.base import (
     ThemeName,
 )
 from profile_readme_builder.models.basic import AboutSection, BasicInfo
+from profile_readme_builder.models.portfolio import ProjectItem, SkillsConfig
 
 __all__ = [
     "AboutSection",
@@ -23,6 +24,8 @@ __all__ = [
     "OptionalCleanStr",
     "OptionalSafeHttpUrl",
     "ProfileBaseModel",
+    "ProjectItem",
     "SafeHttpUrl",
+    "SkillsConfig",
     "ThemeName",
 ]
