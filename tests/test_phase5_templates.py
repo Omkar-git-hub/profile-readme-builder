@@ -70,6 +70,7 @@ def _assert_template_works(theme: ThemeName, tmp_path: Path) -> None:
         ThemeName.RECRUITER_READY,
         ThemeName.DEVELOPER_PORTFOLIO,
         ThemeName.CREATIVE_PORTFOLIO,
+        ThemeName.CREATIVE_DEVELOPER,
     ],
 )
 def test_phase5_templates(theme: ThemeName, tmp_path: Path) -> None:

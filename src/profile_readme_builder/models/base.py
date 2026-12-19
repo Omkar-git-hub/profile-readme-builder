@@ -21,6 +21,7 @@ class ThemeName(StrEnum):
     RECRUITER_READY = "recruiter-ready"
     DEVELOPER_PORTFOLIO = "developer-portfolio"
     CREATIVE_PORTFOLIO = "creative-portfolio"
+    CREATIVE_DEVELOPER = "creative-developer"
 
 
 class BuiltInSection(StrEnum):
