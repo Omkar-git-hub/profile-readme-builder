@@ -41,6 +41,7 @@ class ThemeName(StrEnum):
     DATA_LAB = "data-lab"
     AI_ENGINEER = "ai-engineer"
     COMPETITIVE_PROGRAMMER = "competitive-programmer"
+    OPEN_SOURCE_MAINTAINER = "open-source-maintainer"
 
 
 class BuiltInSection(StrEnum):
