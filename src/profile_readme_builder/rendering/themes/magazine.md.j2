@@ -1,0 +1,15 @@
+{% from "standard_sections.md.j2" import render_section with context %}
+<!-- Theme: magazine -->
+![{{ profile.basic.name | safe_md }}]({{ assets["banner"] }})
+
+# {{ profile.basic.name | upper | safe_md }} — PORTFOLIO MAGAZINE
+{% if profile.basic.professional_title %}
+> **Cover Story:** {{ profile.basic.professional_title | safe_md }}{% if profile.basic.location %} · {{ profile.basic.location | safe_md }}{% endif %}
+{% endif %}
+
+---
+
+{% for section_id in sections %}
+{{ render_section(section_id, "## ▸") }}
+
+{% endfor %}
