@@ -11,8 +11,11 @@ from profile_readme_builder.models.base import (
     SafeHttpUrl,
     ThemeName,
 )
+from profile_readme_builder.models.basic import AboutSection, BasicInfo
 
 __all__ = [
+    "AboutSection",
+    "BasicInfo",
     "BuiltInSection",
     "CleanStrList",
     "GitHubUsername",
