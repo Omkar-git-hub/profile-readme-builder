@@ -472,6 +472,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#9ca3af",
         font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
     ),
+    ThemeName.GAME_MODE: ThemePalette(
+        bg_start="#0f172a",
+        bg_end="#1e293b",
+        border="#22d3ee",
+        title="#f8fafc",
+        subtitle="#67e8f9",
+        accent="#22d3ee",
+        muted="#94a3b8",
+        font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
+    ),
 }
 
 
