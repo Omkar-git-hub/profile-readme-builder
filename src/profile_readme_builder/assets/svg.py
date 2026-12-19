@@ -302,6 +302,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#94a3b8",
         font_family="Consolas, Liberation Mono, Menlo, monospace",
     ),
+    ThemeName.OPEN_SOURCE_MAINTAINER: ThemePalette(
+        bg_start="#0d1117",
+        bg_end="#161b22",
+        border="#238636",
+        title="#f0f6fc",
+        subtitle="#7ee787",
+        accent="#2ea043",
+        muted="#8b949e",
+        font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
+    ),
 }
 
 
