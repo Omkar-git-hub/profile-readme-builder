@@ -32,6 +32,7 @@ runner = CliRunner()
         ThemeName.OSS_BUILDER,
         ThemeName.OPEN_SOURCE_PROOF,
         ThemeName.PROJECT_SHOWCASE,
+        ThemeName.PROJECT_MAP,
     ],
 )
 def test_phase6_templates(theme: ThemeName, tmp_path: Path) -> None:
