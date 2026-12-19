@@ -2,7 +2,11 @@
 <!-- Theme: glass-neofetch -->
 <div align="center">
 
-![{{ profile.basic.name | safe_md }}]({{ assets["banner"] }})
+<img src="{{ assets["banner"] }}" width="100%" alt="{{ profile.basic.name | safe_md }}: neofetch-style profile card" />
+
+{% if social_items %}
+<p>{% for label, url in social_items %}<a href="{{ url }}">{{ label | safe_md }}</a>{% if not loop.last %} &nbsp;·&nbsp; {% endif %}{% endfor %}</p>
+{% endif %}
 
 </div>
 
@@ -14,21 +18,41 @@ Name     : {{ profile.basic.name | safe_md }}
 {% endif %}
 {% if profile.basic.location %}Location : {{ profile.basic.location | safe_md }}
 {% endif %}
-{% if profile.skills.programming_languages %}Shell    : {{ profile.skills.programming_languages | join(", ") | safe_md }}
-{% endif %}
 ```
 
----
+{% if profile.projects %}
+## Projects
+
+<table>
+<thead><tr><th align="left">Project</th><th align="left">What it does</th><th align="left">Stack</th><th align="right">Status</th></tr></thead>
+<tbody>
+{% for project in profile.projects %}
+<tr><td align="left">{% if project.repository_url %}<a href="{{ project.repository_url }}">{{ project.name | safe_md }}</a>{% else %}{{ project.name | safe_md }}{% endif %}</td><td align="left">{{ project.description | safe_md }}</td><td align="left">{{ (project.technology_tags | join(", ") | safe_md) if project.technology_tags else "—" }}</td><td align="right">{{ "★ Featured" if project.featured else "Public" }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endif %}
+
+{% if skill_groups %}
+## Tools
+
+{% for label, items in skill_groups %}
+- **{{ label }}:** {{ items | join(" · ") | safe_md }}
+{% endfor %}
+{% endif %}
 
 {% for section_id in sections %}
 {% if section_id == "github_stats" %}
 {% if profile.display.github_stats.enabled and assets.get("github_stats") %}
-## System Telemetry & Contributions
+## GitHub activity
 
-![System Telemetry for @{{ profile.basic.github_username }}]({{ assets["github_stats"] }})
+<img src="{{ assets["github_stats"] }}" width="100%" alt="GitHub activity for @{{ profile.basic.github_username }}" />
 {% endif %}
-{% else %}
+{% elif section_id not in ["basic", "skills", "projects", "social"] %}
 {{ render_section(section_id, "##") }}
 {% endif %}
-
 {% endfor %}
+
+---
+
+<sub>Glass Neofetch · {{ profile.basic.name | safe_md }}</sub>

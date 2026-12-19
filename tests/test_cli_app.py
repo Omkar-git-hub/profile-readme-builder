@@ -48,7 +48,7 @@ def test_cli_generate_preview_and_export(tmp_path: Path) -> None:
             "--output-dir",
             str(out_dir),
             "--theme",
-            "neon",
+            "neon-circuit",
         ],
     )
     assert gen.exit_code == 0
@@ -57,10 +57,10 @@ def test_cli_generate_preview_and_export(tmp_path: Path) -> None:
 
     prev = runner.invoke(
         app,
-        ["preview", "--config", str(EXAMPLE_CONFIG), "--theme", "terminal"],
+        ["preview", "--config", str(EXAMPLE_CONFIG), "--theme", "glass-neofetch"],
     )
     assert prev.exit_code == 0
-    assert "<!-- Theme: terminal -->" in prev.output
+    assert "<!-- Theme: glass-neofetch -->" in prev.output
 
     zip_path = tmp_path / "bundle.zip"
     exp = runner.invoke(

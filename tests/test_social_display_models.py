@@ -30,8 +30,8 @@ def test_social_links_valid_and_custom() -> None:
 
 def test_display_settings_theme_normalization_and_defaults() -> None:
     """DisplaySettings normalizes human-friendly theme names and rejects unknown themes."""
-    settings = DisplaySettings(theme="Light Professional")  # type: ignore[arg-type]
-    assert settings.theme is ThemeName.LIGHT_PROFESSIONAL
+    settings = DisplaySettings(theme="Glass Neofetch")  # type: ignore[arg-type]
+    assert settings.theme is ThemeName.GLASS_NEOFETCH
     assert settings.github_stats == GitHubStatsSettings()
     assert settings.is_section_visible("about") is True
 
@@ -42,7 +42,7 @@ def test_display_settings_theme_normalization_and_defaults() -> None:
 def test_custom_sections_ordering_and_visibility() -> None:
     """Custom sections integrate with section_ordering and section_visibility."""
     settings = DisplaySettings(
-        theme=ThemeName.TERMINAL,
+        theme=ThemeName.GLASS_NEOFETCH,
         section_visibility={"about": False, "speaking": True},
         section_ordering=["basic", "speaking", "projects", "social"],
         custom_sections=[

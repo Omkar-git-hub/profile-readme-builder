@@ -23,7 +23,7 @@ basic:
   github_username: example-user
   professional_title: Systems Engineer
 display:
-  theme: Terminal
+  theme: Glass Neofetch
   section_visibility:
     education: false
 """,
@@ -31,7 +31,7 @@ display:
     )
     config = load_profile(profile_file)
     assert config.basic.name == "Example Developer"
-    assert config.display.theme is ThemeName.TERMINAL
+    assert config.display.theme is ThemeName.GLASS_NEOFETCH
     assert config.display.is_section_visible("education") is False
 
 

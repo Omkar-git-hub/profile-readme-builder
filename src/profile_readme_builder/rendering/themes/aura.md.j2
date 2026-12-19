@@ -4,33 +4,78 @@
 
 <p><sub>AN EDITORIAL PROFILE · {{ profile.basic.github_username | upper }}</sub></p>
 
-![{{ profile.basic.name | safe_md }}]({{ assets["banner"] }})
+<img src="{{ assets["banner"] }}" width="100%" alt="{{ profile.basic.name | safe_md }} profile banner" />
 
 # {{ profile.basic.name | safe_md }}
 {% if profile.basic.professional_title or profile.basic.location %}
 <p><strong>{{ (profile.basic.professional_title or "") | safe_md }}</strong>{% if profile.basic.professional_title and profile.basic.location %} · {% endif %}{{ (profile.basic.location or "") | safe_md }}</p>
 {% endif %}
 {% if profile.basic.bio %}
-<p><em>{{ profile.basic.bio | safe_md }}</em></p>
+<p>{{ profile.basic.bio | safe_md }}</p>
 {% endif %}
-
+{% if social_items %}
+<p>{% for label, url in social_items %}<a href="{{ url }}">{{ label | safe_md }}</a>{% if not loop.last %} &nbsp;·&nbsp; {% endif %}{% endfor %}</p>
+{% endif %}
 </div>
 
----
+<p align="center"><sub>─────── ◇ ───────</sub></p>
+
+<table width="100%" style="display:table;width:100%;table-layout:fixed;">
+<tr>
+<td width="58%" valign="top"><h2>The point of view</h2>{% if profile.about.description or profile.basic.introduction %}<blockquote>{{ (profile.about.description or profile.basic.introduction) | safe_md }}</blockquote>{% endif %}{% if profile.about.custom_content %}<p><sub>{{ profile.about.custom_content | safe_md }}</sub></p>{% endif %}</td>
+<td width="42%" valign="top"><p><code>PROFILE</code></p><p><sub>HANDLE · @{{ profile.basic.github_username }}{% if profile.basic.professional_title %}<br />ROLE · {{ profile.basic.professional_title | safe_md }}{% endif %}{% if profile.basic.location %}<br />BASED · {{ profile.basic.location | safe_md }}{% endif %}{% if profile.skills.programming_languages %}<br />FOCUS · {{ profile.skills.programming_languages[0] | safe_md }}{% endif %}</sub></p></td>
+</tr>
+</table>
+
+{% if skill_groups %}
+<p align="center"><sub>─────── ◇ ───────</sub></p>
+
+<h2>Production palette</h2>
+{% for label, items in skill_groups %}
+<p><strong>{{ label }}:</strong> {{ items | join(" · ") | safe_md }}</p>
+{% endfor %}
+{% endif %}
+
+{% if profile.projects %}
+<p align="center"><sub>─────── ◇ ───────</sub></p>
+
+<h2>Featured reel</h2>
+
+<table width="100%">
+<tr>
+{% for project in profile.projects[:4] %}
+<td width="25%" valign="top"><p><strong>{% if project.repository_url %}<a href="{{ project.repository_url }}">{{ project.name | safe_md }}</a>{% else %}{{ project.name | safe_md }}{% endif %}</strong></p><p>{{ project.description | safe_md }}</p>{% if project.technology_tags %}<p><sub>{{ project.technology_tags | join(" · ") | safe_md }}</sub></p>{% endif %}</td>
+{% endfor %}
+</tr>
+</table>
+{% endif %}
 
 {% for section_id in sections %}
 {% if section_id == "github_stats" %}
 {% if profile.display.github_stats.enabled and assets.get("github_stats") %}
-## Aura Contribution Activity
+<p align="center"><sub>─────── ◇ ───────</sub></p>
 
-<div align="center">
+<h2>Contribution trail</h2>
 
-![Contribution Activity for @{{ profile.basic.github_username }}]({{ assets["github_stats"] }})
-
-</div>
+<img src="{{ assets["github_stats"] }}" width="100%" alt="{{ profile.basic.name | safe_md }} contribution trail" />
 {% endif %}
-{% else %}
+{% elif section_id not in ["basic", "about", "skills", "projects", "social"] %}
+<p align="center"><sub>─────── ◇ ───────</sub></p>
+
 {{ render_section(section_id, "##") }}
 {% endif %}
-
 {% endfor %}
+
+<p align="center"><sub>─────── ◇ ───────</sub></p>
+
+<div align="center">
+<p><sub>THE NEXT SCENE</sub></p>
+
+<h2>Keep the story moving</h2>
+
+{% if social_items %}
+<p>{% for label, url in social_items %}<a href="{{ url }}">{{ label | safe_md }}</a>{% if not loop.last %} &nbsp;·&nbsp; {% endif %}{% endfor %}</p>
+{% endif %}
+
+<p><sub>{{ profile.basic.name | safe_md }} · Aura theme</sub></p>
+</div>

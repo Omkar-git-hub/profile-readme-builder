@@ -115,7 +115,7 @@ class DisplaySettings(ProfileBaseModel):
     """Theme, section visibility, section ordering, and custom section settings."""
 
     theme: ValidatedTheme = Field(
-        default=ThemeName.DARK_PROFESSIONAL, description="Selected README visual theme."
+        default=ThemeName.AURA, description="Selected README visual theme."
     )
     section_visibility: dict[str, bool] = Field(
         default_factory=default_section_visibility,

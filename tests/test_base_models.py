@@ -32,7 +32,7 @@ def test_theme_enum_and_normalization() -> None:
     """Theme names normalize from human-friendly strings to canonical enum values."""
     assert normalize_theme_value("Dark Professional") == "dark-professional"
     assert normalize_theme_value("light_professional") == "light-professional"
-    assert ThemeName(normalize_theme_value("NEON")) is ThemeName.NEON
+    assert ThemeName(normalize_theme_value("AURA")) is ThemeName.AURA
     assert BuiltInSection.GITHUB_STATS.value == "github_stats"
 
 

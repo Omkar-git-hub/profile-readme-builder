@@ -13,11 +13,6 @@ GITHUB_USERNAME_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0
 class ThemeName(StrEnum):
     """Supported README visual themes."""
 
-    DARK_PROFESSIONAL = "dark-professional"
-    LIGHT_PROFESSIONAL = "light-professional"
-    TERMINAL = "terminal"
-    NEON = "neon"
-    MINIMAL = "minimal"
     AURA = "aura"
     MAGAZINE = "magazine"
     GLASS_NEOFETCH = "glass-neofetch"

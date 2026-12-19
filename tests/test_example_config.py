@@ -15,7 +15,7 @@ def test_example_profile_loads_and_validates() -> None:
 
     assert profile.basic.name == "Example Developer"
     assert profile.basic.github_username == "example-developer"
-    assert profile.display.theme is ThemeName.DARK_PROFESSIONAL
+    assert profile.display.theme is ThemeName.AURA
     assert profile.skills.has_any() is True
     assert len(profile.projects) == 2
     assert len(profile.experience) == 2
