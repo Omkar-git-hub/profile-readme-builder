@@ -372,6 +372,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#737373",
         font_family="Consolas, Liberation Mono, Menlo, monospace",
     ),
+    ThemeName.HACKER_TERMINAL: ThemePalette(
+        bg_start="#020602",
+        bg_end="#071a07",
+        border="#00ff41",
+        title="#00ff41",
+        subtitle="#80ff9f",
+        accent="#00ff41",
+        muted="#22c55e",
+        font_family="Consolas, Liberation Mono, Menlo, monospace",
+    ),
 }
 
 
