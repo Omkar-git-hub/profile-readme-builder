@@ -82,6 +82,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#475569",
         font_family="Segoe UI, Helvetica Neue, Arial, sans-serif",
     ),
+    ThemeName.DEVELOPER_PORTFOLIO: ThemePalette(
+        bg_start="#0f172a",
+        bg_end="#1e293b",
+        border="#38bdf8",
+        title="#f8fafc",
+        subtitle="#cbd5e1",
+        accent="#38bdf8",
+        muted="#94a3b8",
+        font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
+    ),
 }
 
 
