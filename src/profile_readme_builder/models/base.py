@@ -18,6 +18,7 @@ class ThemeName(StrEnum):
     TERMINAL = "terminal"
     NEON = "neon"
     MINIMAL = "minimal"
+    RECRUITER_READY = "recruiter-ready"
 
 
 class BuiltInSection(StrEnum):

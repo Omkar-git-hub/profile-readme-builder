@@ -1,0 +1,25 @@
+{% from "standard_sections.md.j2" import render_section with context %}
+<!-- Theme: recruiter-ready -->
+![{{ profile.basic.name | safe_md }}]({{ assets["banner"] }})
+
+# {{ profile.basic.name | safe_md }}
+{% if profile.basic.professional_title %}
+**{{ profile.basic.professional_title | safe_md }}**{% if profile.basic.location %} · {{ profile.basic.location | safe_md }}{% endif %}
+{% endif %}
+
+| Snapshot | Details |
+| --- | --- |
+| **GitHub** | `@{{ profile.basic.github_username }}` |
+{% if profile.basic.location %}| **Location** | {{ profile.basic.location | safe_md }} |
+{% endif %}
+{% if profile.experience %}| **Recent Role** | {{ profile.experience[0].role | safe_md }} @ {{ profile.experience[0].organization | safe_md }} |
+{% endif %}
+{% if featured_projects %}| **Featured Work** | {{ featured_projects | map(attribute='name') | join(', ') | safe_md }} |
+{% endif %}
+
+---
+
+{% for section_id in sections %}
+{{ render_section(section_id, "##") }}
+
+{% endfor %}
