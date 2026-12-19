@@ -18,6 +18,7 @@ class ThemeName(StrEnum):
     TERMINAL = "terminal"
     NEON = "neon"
     MINIMAL = "minimal"
+    AURA = "aura"
 
 
 class BuiltInSection(StrEnum):
