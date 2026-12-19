@@ -72,6 +72,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#6b7280",
         font_family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif",
     ),
+    ThemeName.AURA: ThemePalette(
+        bg_start="#0b1021",
+        bg_end="#1b1440",
+        border="#7c3aed",
+        title="#f8fafc",
+        subtitle="#c4b5fd",
+        accent="#2dd4bf",
+        muted="#94a3b8",
+        font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
+    ),
 }
 
 

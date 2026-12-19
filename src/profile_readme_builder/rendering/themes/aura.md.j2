@@ -1,0 +1,36 @@
+{% from "standard_sections.md.j2" import render_section with context %}
+<!-- Theme: aura -->
+<div align="center">
+
+<p><sub>AN EDITORIAL PROFILE · {{ profile.basic.github_username | upper }}</sub></p>
+
+![{{ profile.basic.name | safe_md }}]({{ assets["banner"] }})
+
+# {{ profile.basic.name | safe_md }}
+{% if profile.basic.professional_title or profile.basic.location %}
+<p><strong>{{ (profile.basic.professional_title or "") | safe_md }}</strong>{% if profile.basic.professional_title and profile.basic.location %} · {% endif %}{{ (profile.basic.location or "") | safe_md }}</p>
+{% endif %}
+{% if profile.basic.bio %}
+<p><em>{{ profile.basic.bio | safe_md }}</em></p>
+{% endif %}
+
+</div>
+
+---
+
+{% for section_id in sections %}
+{% if section_id == "github_stats" %}
+{% if profile.display.github_stats.enabled and assets.get("github_stats") %}
+## Aura Contribution Activity
+
+<div align="center">
+
+![Contribution Activity for @{{ profile.basic.github_username }}]({{ assets["github_stats"] }})
+
+</div>
+{% endif %}
+{% else %}
+{{ render_section(section_id, "##") }}
+{% endif %}
+
+{% endfor %}
