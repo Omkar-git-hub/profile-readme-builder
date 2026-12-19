@@ -1,0 +1,103 @@
+{% macro render_section(section_id, heading_prefix="##") %}
+{% if section_id == "basic" %}
+{% if profile.basic.bio or profile.basic.introduction %}
+{% if profile.basic.bio %}**{{ profile.basic.bio | safe_md }}**{% endif %}
+{% if profile.basic.introduction %}
+
+{{ profile.basic.introduction | safe_md }}
+{% endif %}
+{% endif %}
+
+{% elif section_id == "about" %}
+{% if profile.about.description or profile.about.custom_content %}
+{{ heading_prefix }} {{ profile.about.heading | safe_md }}
+
+{% if profile.about.description %}{{ profile.about.description | safe_md }}{% endif %}
+{% if profile.about.custom_content %}
+
+{{ profile.about.custom_content | safe_md }}
+{% endif %}
+{% endif %}
+
+{% elif section_id == "skills" %}
+{% if skill_groups %}
+{{ heading_prefix }} Skills & Technologies
+
+| Category | Technologies |
+| --- | --- |
+{% for label, items in skill_groups %}
+| **{{ label }}** | {{ items | join(" · ") | safe_md }} |
+{% endfor %}
+{% endif %}
+
+{% elif section_id == "projects" %}
+{% if profile.projects %}
+{{ heading_prefix }} Projects
+
+{% for project in featured_projects %}
+### ★ {{ project.name | safe_md }} *(Featured)*
+
+{{ project.description | safe_md }}
+{% if project.technology_tags %}
+- **Tech:** {{ project.technology_tags | join(", ") | safe_md }}
+{% endif %}
+{% if project.repository_url or project.demo_url %}
+- **Links:** {% if project.repository_url %}[Repository]({{ project.repository_url }}){% endif %}{% if project.repository_url and project.demo_url %} · {% endif %}{% if project.demo_url %}[Live Demo]({{ project.demo_url }}){% endif %}
+{% endif %}
+
+{% endfor %}
+{% for project in other_projects %}
+### {{ project.name | safe_md }}
+
+{{ project.description | safe_md }}
+{% if project.technology_tags %}
+- **Tech:** {{ project.technology_tags | join(", ") | safe_md }}
+{% endif %}
+{% if project.repository_url or project.demo_url %}
+- **Links:** {% if project.repository_url %}[Repository]({{ project.repository_url }}){% endif %}{% if project.repository_url and project.demo_url %} · {% endif %}{% if project.demo_url %}[Live Demo]({{ project.demo_url }}){% endif %}
+{% endif %}
+
+{% endfor %}
+{% endif %}
+
+{% elif section_id == "experience" %}
+{% if profile.experience %}
+{{ heading_prefix }} Experience
+
+{% for exp in profile.experience %}
+- **{{ exp.role | safe_md }}** — {% if exp.organization_url %}[{{ exp.organization | safe_md }}]({{ exp.organization_url }}){% else %}{{ exp.organization | safe_md }}{% endif %} ({{ exp.start_date | safe_md }} – {% if exp.current_position %}Present{% else %}{{ (exp.end_date or "") | safe_md }}{% endif %})
+{% if exp.description %}  {{ exp.description | safe_md }}{% endif %}
+{% endfor %}
+{% endif %}
+
+{% elif section_id == "education" %}
+{% if profile.education %}
+{{ heading_prefix }} Education
+
+{% for edu in profile.education %}
+- **{{ edu.degree | safe_md }}{% if edu.field_of_study %}, {{ edu.field_of_study | safe_md }}{% endif %}** — {{ edu.institution | safe_md }}{% if edu.start_date or edu.end_date %} ({{ (edu.start_date or "") | safe_md }}{% if edu.start_date and edu.end_date %} – {% endif %}{{ (edu.end_date or "") | safe_md }}){% endif %}
+{% if edu.description %}  {{ edu.description | safe_md }}{% endif %}
+{% endfor %}
+{% endif %}
+
+{% elif section_id == "github_stats" %}
+{% if profile.display.github_stats.enabled and assets.get("github_stats") %}
+{{ heading_prefix }} GitHub Statistics
+
+![GitHub Statistics]({{ assets["github_stats"] }})
+{% endif %}
+
+{% elif section_id == "social" %}
+{% if social_items %}
+{{ heading_prefix }} Connect
+
+{% for label, url in social_items %}[{{ label | safe_md }}]({{ url }}){% if not loop.last %} · {% endif %}{% endfor %}
+{% endif %}
+
+{% elif section_id in custom_sections_by_id %}
+{% set custom = custom_sections_by_id[section_id] %}
+{{ heading_prefix }} {{ custom.title | safe_md }}
+
+{{ custom.content | safe_md }}
+{% endif %}
+{% endmacro %}
