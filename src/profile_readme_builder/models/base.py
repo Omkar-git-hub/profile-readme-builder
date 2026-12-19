@@ -64,6 +64,7 @@ class ThemeName(StrEnum):
     PAC_MAN_GRAPH = "pac-man-graph"
     CHESS_REPLAY = "chess-replay"
     CODE_PET = "code-pet"
+    ACHIEVEMENT_SHELF = "achievement-shelf"
 
 
 class BuiltInSection(StrEnum):
