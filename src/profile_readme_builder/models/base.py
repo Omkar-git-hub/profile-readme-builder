@@ -47,6 +47,7 @@ class ThemeName(StrEnum):
     PROJECT_SHOWCASE = "project-showcase"
     PROJECT_MAP = "project-map"
     BLUEPRINT_CAD = "blueprint-cad"
+    PLAIN_TERMINAL = "plain-terminal"
 
 
 class BuiltInSection(StrEnum):

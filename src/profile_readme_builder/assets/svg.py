@@ -362,6 +362,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#93c5fd",
         font_family="Consolas, Liberation Mono, Menlo, monospace",
     ),
+    ThemeName.PLAIN_TERMINAL: ThemePalette(
+        bg_start="#000000",
+        bg_end="#0a0a0a",
+        border="#525252",
+        title="#e5e5e5",
+        subtitle="#a3a3a3",
+        accent="#22c55e",
+        muted="#737373",
+        font_family="Consolas, Liberation Mono, Menlo, monospace",
+    ),
 }
 
 
