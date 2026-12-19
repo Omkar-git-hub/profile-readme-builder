@@ -1,0 +1,20 @@
+{% from "standard_sections.md.j2" import render_section with context %}
+<!-- Theme: star-wars -->
+<div align="center">
+
+![{{ profile.basic.name | safe_md }}]({{ assets["banner"] }})
+
+# ⚔️ EPISODE: {{ profile.basic.name | upper | safe_md }}
+{% if profile.basic.professional_title %}
+*A long time ago in a repository far, far away...*
+**{{ profile.basic.professional_title | safe_md }}**
+{% endif %}
+
+</div>
+
+---
+
+{% for section_id in sections %}
+{{ render_section(section_id, "## ★") }}
+
+{% endfor %}

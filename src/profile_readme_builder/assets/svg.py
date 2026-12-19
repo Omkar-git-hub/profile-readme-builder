@@ -462,6 +462,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#a1a1aa",
         font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
     ),
+    ThemeName.STAR_WARS: ThemePalette(
+        bg_start="#000000",
+        bg_end="#090d16",
+        border="#ffe81f",
+        title="#ffe81f",
+        subtitle="#93c5fd",
+        accent="#ffe81f",
+        muted="#9ca3af",
+        font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
+    ),
 }
 
 

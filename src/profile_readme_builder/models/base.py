@@ -57,6 +57,7 @@ class ThemeName(StrEnum):
     MARIO = "mario"
     VALORANT = "valorant"
     BATMAN = "batman"
+    STAR_WARS = "star-wars"
 
 
 class BuiltInSection(StrEnum):
