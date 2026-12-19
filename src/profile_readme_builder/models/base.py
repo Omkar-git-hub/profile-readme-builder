@@ -31,6 +31,7 @@ class ThemeName(StrEnum):
     FRONT_PAGE = "front-page"
     EVERYTHING_HUB = "everything-hub"
     EDITORIAL_CARD = "editorial-card"
+    EDITORIAL_MAGAZINE = "editorial-magazine"
 
 
 class BuiltInSection(StrEnum):
