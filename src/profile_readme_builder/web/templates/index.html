@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile README Builder — Local Preview Studio</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="studio-header">
+    <div class="brand">
+      <h1>Profile README Builder</h1>
+      <span class="badge">Local Preview Studio</span>
+    </div>
+    <div class="toolbar">
+      <label class="theme-picker">
+        <span>Theme</span>
+        <select id="theme-select" aria-label="Select README theme">
+          <option value="dark-professional">Dark Professional</option>
+          <option value="light-professional">Light Professional</option>
+          <option value="terminal">Terminal</option>
+          <option value="neon">Neon</option>
+          <option value="minimal">Minimal</option>
+        </select>
+      </label>
+      <span id="validation-status" class="status status-ok">Valid</span>
+      <button id="btn-validate" type="button" class="btn">Validate</button>
+      <button id="btn-save" type="button" class="btn btn-primary">Save YAML</button>
+      <button id="btn-generate" type="button" class="btn">Generate</button>
+      <button id="btn-export" type="button" class="btn btn-accent">Export ZIP</button>
+    </div>
+  </header>
+
+  <div class="notice-bar">
+    GitHub displays your generated <code>README.md</code> and SVG assets statically — this local studio is for previewing and editing before you publish.
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <main class="studio-layout">
+    <aside class="sidebar">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="editor" type="button">Profile</button>
+        <button class="tab" data-tab="sections" type="button">Sections</button>
+        <button class="tab" data-tab="yaml" type="button">YAML</button>
+      </nav>
+
+      <section id="tab-editor" class="tab-panel active">
+        <form id="profile-form" class="editor-form">
+          <fieldset>
+            <legend>Basic Information</legend>
+            <label>Name * <input type="text" id="f-name" required /></label>
+            <label>GitHub Username * <input type="text" id="f-username" required /></label>
+            <label>Professional Title <input type="text" id="f-title" /></label>
+            <label>Bio <input type="text" id="f-bio" /></label>
+            <label>Location <input type="text" id="f-location" /></label>
+            <label>Avatar URL <input type="url" id="f-avatar" /></label>
+            <label>Introduction <textarea id="f-intro" rows="2"></textarea></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>About</legend>
+            <label>Heading <input type="text" id="f-about-heading" /></label>
+            <label>Description <textarea id="f-about-desc" rows="3"></textarea></label>
+            <label>Custom Content <textarea id="f-about-custom" rows="2"></textarea></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Skills (comma-separated)</legend>
+            <label>Languages <input type="text" id="f-sk-lang" /></label>
+            <label>Frameworks <input type="text" id="f-sk-fw" /></label>
+            <label>Libraries <input type="text" id="f-sk-lib" /></label>
+            <label>Tools <input type="text" id="f-sk-tools" /></label>
+            <label>Platforms <input type="text" id="f-sk-plat" /></label>
+            <label>Databases <input type="text" id="f-sk-db" /></label>
+            <label>Technologies <input type="text" id="f-sk-tech" /></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Social Links</legend>
+            <label>GitHub <input type="url" id="f-soc-gh" /></label>
+            <label>LinkedIn <input type="url" id="f-soc-li" /></label>
+            <label>Portfolio <input type="url" id="f-soc-port" /></label>
+            <label>Personal Website <input type="url" id="f-soc-web" /></label>
+          </fieldset>
+        </form>
+      </section>
+
+      <section id="tab-sections" class="tab-panel">
+        <p class="hint">Toggle visibility or reorder sections. Changes refresh the live preview.</p>
+        <ul id="section-list" class="section-list"></ul>
+      </section>
+
+      <section id="tab-yaml" class="tab-panel">
+        <div class="yaml-actions">
+          <button id="btn-apply-yaml" type="button" class="btn">Apply YAML to Preview</button>
+        </div>
+        <textarea id="yaml-editor" class="yaml-editor" spellcheck="false"></textarea>
+        <ul id="error-list" class="error-list"></ul>
+      </section>
+    </aside>
+
+    <section class="preview-pane">
+      <nav class="tabs" role="tablist">
+        <button class="ptab active" data-ptab="rendered" type="button">Live Preview</button>
+        <button class="ptab" data-ptab="markdown" type="button">Generated Markdown</button>
+      </nav>
+
+      <div id="ptab-rendered" class="ptab-panel active">
+        <div id="svg-banner-container" class="svg-box"></div>
+        <article id="markdown-preview" class="markdown-body"></article>
+        <div id="svg-stats-container" class="svg-box"></div>
+      </div>
+
+      <div id="ptab-markdown" class="ptab-panel">
+        <div class="md-actions">
+          <button id="btn-copy-md" type="button" class="btn">Copy Markdown</button>
+        </div>
+        <pre id="raw-markdown" class="raw-markdown"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
