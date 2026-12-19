@@ -25,6 +25,7 @@ runner = CliRunner()
         ThemeName.FRONTEND_DEVELOPER,
         ThemeName.BACKEND_DEVELOPER,
         ThemeName.DEVOPS_ENGINEER,
+        ThemeName.DATA_LAB,
     ],
 )
 def test_phase6_templates(theme: ThemeName, tmp_path: Path) -> None:

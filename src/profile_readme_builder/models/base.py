@@ -38,6 +38,7 @@ class ThemeName(StrEnum):
     FRONTEND_DEVELOPER = "frontend-developer"
     BACKEND_DEVELOPER = "backend-developer"
     DEVOPS_ENGINEER = "devops-engineer"
+    DATA_LAB = "data-lab"
 
 
 class BuiltInSection(StrEnum):
