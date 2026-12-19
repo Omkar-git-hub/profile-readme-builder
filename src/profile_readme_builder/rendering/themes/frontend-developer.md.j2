@@ -1,0 +1,19 @@
+{% from "standard_sections.md.j2" import render_section with context %}
+<!-- Theme: frontend-developer -->
+<div align="center">
+
+![{{ profile.basic.name | safe_md }}]({{ assets["banner"] }})
+
+# 🎨 {{ profile.basic.name | safe_md }}
+{% if profile.basic.professional_title %}
+**{{ profile.basic.professional_title | safe_md }}** · *UI, Design Systems & Web*
+{% endif %}
+
+</div>
+
+---
+
+{% for section_id in sections %}
+{{ render_section(section_id, "##") }}
+
+{% endfor %}
