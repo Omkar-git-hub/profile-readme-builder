@@ -39,6 +39,7 @@ class ThemeName(StrEnum):
     BACKEND_DEVELOPER = "backend-developer"
     DEVOPS_ENGINEER = "devops-engineer"
     DATA_LAB = "data-lab"
+    AI_ENGINEER = "ai-engineer"
 
 
 class BuiltInSection(StrEnum):
