@@ -49,10 +49,11 @@ def export_profile_zip(
             encoding="utf-8",
         )
 
+        unique_assets = sorted(set(result.asset_paths.values()))
         files_to_pack: list[Path] = [
             result.readme_path,
             instructions_path,
-            *(staging_dir / asset_rel for asset_rel in result.asset_paths.values()),
+            *(staging_dir / asset_rel for asset_rel in unique_assets),
         ]
 
         with zipfile.ZipFile(resolved_zip, mode="w", compression=zipfile.ZIP_DEFLATED) as zf:

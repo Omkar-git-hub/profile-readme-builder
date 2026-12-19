@@ -21,7 +21,11 @@ from profile_readme_builder.api.schemas import (
     YamlPayload,
 )
 from profile_readme_builder.api.workspace import StudioWorkspace
-from profile_readme_builder.assets import render_header_banner_svg, render_stats_card_svg
+from profile_readme_builder.assets import (
+    generate_theme_svgs,
+    render_header_banner_svg,
+    render_stats_card_svg,
+)
 from profile_readme_builder.exceptions import ProfileLoadError, ProfileValidationError
 from profile_readme_builder.export import export_profile_zip
 from profile_readme_builder.loader import validate_profile_dict, validate_profile_yaml
@@ -58,6 +62,7 @@ def _render_preview_payload(profile: ProfileConfig) -> PreviewResponse:
         theme=profile.display.theme.value,
         banner_svg=banner_svg,
         stats_svg=stats_svg,
+        assets_svg=generate_theme_svgs(profile),
     )
 
 

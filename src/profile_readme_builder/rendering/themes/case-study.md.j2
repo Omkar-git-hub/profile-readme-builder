@@ -1,12 +1,14 @@
 {% from "standard_sections.md.j2" import render_section with context %}
 <!-- Theme: case-study -->
-<p align="center"><img src="{{ assets["banner"] }}" width="100%" alt="{{ profile.basic.name | safe_md }} — {{ (profile.basic.professional_title or 'Case Study') | safe_md }}" /></p>
+<p align="center"><img src="assets/case-hero.svg" width="100%" alt="{{ profile.basic.name | safe_md }} — {{ (profile.basic.professional_title or 'Case Study') | safe_md }}" /></p>
 
 {% if social_items %}
 <p align="center">{% for label, url in social_items %}<a href="{{ url }}">{{ label | safe_md }}</a>{% if not loop.last %} &nbsp;·&nbsp; {% endif %}{% endfor %}</p>
 {% endif %}
 
-## 01 · About
+<p align="center"><img src="assets/case-proof.svg" width="100%" alt="{{ profile.basic.name | safe_md }} on GitHub" /></p>
+
+<p align="center"><img src="assets/case-chapter-01.svg" width="100%" alt="01 About" /></p>
 
 {% if profile.about.description or profile.basic.introduction or profile.basic.bio %}
 {{ (profile.about.description or profile.basic.introduction or profile.basic.bio) | safe_md }}
@@ -15,40 +17,43 @@
 {% endif %}
 
 {% if profile.projects %}
-## 02 · Selected work
+<p align="center"><img src="assets/case-chapter-02.svg" width="100%" alt="02 Selected work" /></p>
 
-{% for project in profile.projects %}
-### {{ loop.index }}. {% if project.repository_url %}<a href="{{ project.repository_url }}">{{ project.name | safe_md }}</a>{% else %}{{ project.name | safe_md }}{% endif %}
-
-{{ project.description | safe_md }}
-{% if project.technology_tags %}- **Toolkit:** {{ project.technology_tags | join(", ") | safe_md }}{% endif %}
+{% for project in profile.projects[:4] %}
+<p align="center">{% if project.repository_url %}<a href="{{ project.repository_url }}">{% endif %}<img src="assets/case-project-{{ loop.index }}.svg" width="100%" alt="{{ project.name | safe_md }}: {{ project.description | safe_md }}" />{% if project.repository_url %}</a>{% endif %}</p>
 {% endfor %}
 {% endif %}
 
 {% if skill_groups %}
-## 03 · Toolkit
+<p align="center"><img src="assets/case-chapter-03.svg" width="100%" alt="03 Toolkit" /></p>
 
+<p align="center">
 {% for label, items in skill_groups %}
-**{{ label }}:** {{ items | join(" · ") | safe_md }}
+<b>{{ label }}</b><br />
+{{ items | join(" · ") | safe_md }}
+{% if not loop.last %}<br /><br />{% endif %}
 {% endfor %}
+</p>
+{% endif %}
+
+{% if profile.display.is_section_visible("github_stats") and profile.display.github_stats.enabled %}
+<p align="center"><img src="assets/case-chapter-04.svg" width="100%" alt="04 Commit log" /></p>
+
+<p align="center"><img src="assets/case-commits.svg" width="100%" alt="{{ profile.basic.name | safe_md }}'s year on GitHub" /></p>
 {% endif %}
 
 {% for section_id in sections %}
-{% if section_id == "github_stats" %}
-{% if profile.display.github_stats.enabled and assets.get("github_stats") %}
-## 04 · Commit log
-
-<p align="center"><img src="{{ assets["github_stats"] }}" width="100%" alt="{{ profile.basic.name | safe_md }} commit log" /></p>
-{% endif %}
-{% elif section_id not in ["basic", "about", "skills", "projects", "social"] %}
+{% if section_id not in ["basic", "about", "skills", "projects", "social", "github_stats"] %}
 {{ render_section(section_id, "##") }}
 {% endif %}
 {% endfor %}
 
-## 05 · Connect
+<p align="center"><img src="assets/case-chapter-05.svg" width="100%" alt="05 Connect" /></p>
 
 {% if social_items %}
 <p align="center">{% for label, url in social_items %}<a href="{{ url }}">{{ label | safe_md }}</a>{% if not loop.last %} &nbsp;·&nbsp; {% endif %}{% endfor %}</p>
 {% endif %}
+
+<p align="center"><img src="assets/case-sign.svg" width="100%" alt="{{ profile.basic.name | safe_md }}" /></p>
 
 <p align="center"><sub>Case Study · {{ profile.basic.name | safe_md }}</sub></p>

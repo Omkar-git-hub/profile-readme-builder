@@ -147,6 +147,29 @@
     });
   }
 
+  function renderVisualPreview(markdown, assetsSvg) {
+    let html = markdown.replace(/<!--[\s\S]*?-->/g, "");
+    // Inline generated local SVGs in place of <img src="assets/..." ... />
+    html = html.replace(/<img\s+[^>]*src="(assets\/[^"]+)"[^>]*\/?>/gi, (_, path) => {
+      return assetsSvg && assetsSvg[path] ? `<div class="svg-box">${assetsSvg[path]}</div>` : "";
+    });
+    // Render fenced code blocks
+    html = html.replace(/```[a-zA-Z0-9_-]*\n([\s\S]*?)```/g, (_, code) => {
+      const escaped = code.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return `<pre class="raw-markdown"><code>${escaped}</code></pre>`;
+    });
+    // Render Markdown headings, blockquotes, links, bold, inline code
+    html = html
+      .replace(/^### (.+)$/gm, "<h3>$1</h3>")
+      .replace(/^## (.+)$/gm, "<h2>$1</h2>")
+      .replace(/^# (.+)$/gm, "<h1>$1</h1>")
+      .replace(/^> (.+)$/gm, "<blockquote>$1</blockquote>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    return html;
+  }
+
   async function refreshPreview() {
     const res = await fetch("/api/preview", {
       method: "POST",
@@ -160,9 +183,9 @@
     }
     const data = await res.json();
     setStatus(true);
-    $("svg-banner-container").innerHTML = data.banner_svg;
-    $("svg-stats-container").innerHTML = data.stats_svg || "";
-    $("markdown-preview").textContent = data.markdown;
+    $("svg-banner-container").innerHTML = "";
+    $("svg-stats-container").innerHTML = "";
+    $("markdown-preview").innerHTML = renderVisualPreview(data.markdown, data.assets_svg || {});
     $("raw-markdown").textContent = data.markdown;
   }
 
