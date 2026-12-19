@@ -352,6 +352,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#7dd3fc",
         font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
     ),
+    ThemeName.BLUEPRINT_CAD: ThemePalette(
+        bg_start="#0a2463",
+        bg_end="#1e3a8a",
+        border="#93c5fd",
+        title="#eff6ff",
+        subtitle="#bfdbfe",
+        accent="#60a5fa",
+        muted="#93c5fd",
+        font_family="Consolas, Liberation Mono, Menlo, monospace",
+    ),
 }
 
 

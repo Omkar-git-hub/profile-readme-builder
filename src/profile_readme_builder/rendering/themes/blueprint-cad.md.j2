@@ -1,0 +1,17 @@
+{% from "standard_sections.md.j2" import render_section with context %}
+<!-- Theme: blueprint-cad -->
+![{{ profile.basic.name | safe_md }}]({{ assets["banner"] }})
+
+```text
++----------------------------------------------------------+
+| BLUEPRINT // {{ profile.basic.name | upper | safe_md }}
+| HANDLE    // @{{ profile.basic.github_username }}
+{% if profile.basic.professional_title %}| SPEC      // {{ profile.basic.professional_title | safe_md }}
+{% endif %}
++----------------------------------------------------------+
+```
+
+{% for section_id in sections %}
+{{ render_section(section_id, "## [CAD]") }}
+
+{% endfor %}

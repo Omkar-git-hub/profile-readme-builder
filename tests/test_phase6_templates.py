@@ -33,6 +33,7 @@ runner = CliRunner()
         ThemeName.OPEN_SOURCE_PROOF,
         ThemeName.PROJECT_SHOWCASE,
         ThemeName.PROJECT_MAP,
+        ThemeName.BLUEPRINT_CAD,
     ],
 )
 def test_phase6_templates(theme: ThemeName, tmp_path: Path) -> None:
