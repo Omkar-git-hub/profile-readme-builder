@@ -85,13 +85,17 @@ def test_rate_limit_and_not_found_and_network_errors() -> None:
     not_found = urllib.error.HTTPError(
         "https://api.github.com", 404, "Not Found", Message(), io.BytesIO()
     )
-    with patch("urllib.request.urlopen", side_effect=not_found):
-        with pytest.raises(GitHubAPIError, match="not found"):
-            GitHubClient().fetch_profile_stats("missing-user")
+    with (
+        patch("urllib.request.urlopen", side_effect=not_found),
+        pytest.raises(GitHubAPIError, match="not found"),
+    ):
+        GitHubClient().fetch_profile_stats("missing-user")
 
-    with patch("urllib.request.urlopen", side_effect=urllib.error.URLError("offline")):
-        with pytest.raises(GitHubAPIError, match="offline"):
-            GitHubClient().fetch_profile_stats("example-user")
+    with (
+        patch("urllib.request.urlopen", side_effect=urllib.error.URLError("offline")),
+        pytest.raises(GitHubAPIError, match="offline"),
+    ):
+        GitHubClient().fetch_profile_stats("example-user")
 
 
 def test_redact_token() -> None:
