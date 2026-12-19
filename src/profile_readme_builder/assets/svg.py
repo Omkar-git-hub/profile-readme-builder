@@ -522,6 +522,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#78716c",
         font_family="Georgia, Cambria, Times New Roman, serif",
     ),
+    ThemeName.CODE_PET: ThemePalette(
+        bg_start="#0f172a",
+        bg_end="#1e293b",
+        border="#38bdf8",
+        title="#f0f9ff",
+        subtitle="#bae6fd",
+        accent="#38bdf8",
+        muted="#94a3b8",
+        font_family="Consolas, Liberation Mono, Menlo, monospace",
+    ),
 }
 
 
