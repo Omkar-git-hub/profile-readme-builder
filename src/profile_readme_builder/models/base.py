@@ -22,6 +22,7 @@ class ThemeName(StrEnum):
     MAGAZINE = "magazine"
     GLASS_NEOFETCH = "glass-neofetch"
     NEON_CIRCUIT = "neon-circuit"
+    CASE_STUDY = "case-study"
 
 
 class BuiltInSection(StrEnum):

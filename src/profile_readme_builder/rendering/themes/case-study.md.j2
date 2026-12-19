@@ -1,0 +1,32 @@
+{% from "standard_sections.md.j2" import render_section with context %}
+<!-- Theme: case-study -->
+<p align="center"><img src="{{ assets["banner"] }}" width="100%" alt="{{ profile.basic.name | safe_md }} — {{ (profile.basic.professional_title or 'Case Study') | safe_md }}" /></p>
+
+# {{ profile.basic.name | safe_md }} — Case Study
+{% if profile.basic.professional_title %}
+> **{{ profile.basic.professional_title | safe_md }}**{% if profile.basic.location %} · {{ profile.basic.location | safe_md }}{% endif %}
+{% endif %}
+
+{% if featured_projects %}
+## 01 · Selected Work
+{% for project in featured_projects %}
+### {{ loop.index }}. {{ project.name | safe_md }}
+{{ project.description | safe_md }}
+{% if project.technology_tags %}- **Toolkit:** {{ project.technology_tags | join(", ") | safe_md }}{% endif %}
+{% endfor %}
+{% endif %}
+
+---
+
+{% for section_id in sections %}
+{% if section_id == "github_stats" %}
+{% if profile.display.github_stats.enabled and assets.get("github_stats") %}
+## 02 · Proof & Contributions
+
+<p align="center"><img src="{{ assets["github_stats"] }}" width="100%" alt="Proof & Contributions for @{{ profile.basic.github_username }}" /></p>
+{% endif %}
+{% else %}
+{{ render_section(section_id, "##") }}
+{% endif %}
+
+{% endfor %}

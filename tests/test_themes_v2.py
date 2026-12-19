@@ -76,6 +76,7 @@ def assert_v2_theme(theme: ThemeName, tmp_path: Path, expected_marker: str) -> N
         (ThemeName.MAGAZINE, "FEATURE ISSUE"),
         (ThemeName.GLASS_NEOFETCH, "@github"),
         (ThemeName.NEON_CIRCUIT, "whoami"),
+        (ThemeName.CASE_STUDY, "Case Study"),
     ],
 )
 def test_v2_themes(theme: ThemeName, marker: str, tmp_path: Path) -> None:
