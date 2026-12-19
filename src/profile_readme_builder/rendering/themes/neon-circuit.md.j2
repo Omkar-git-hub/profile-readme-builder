@@ -1,0 +1,34 @@
+{% from "standard_sections.md.j2" import render_section with context %}
+<!-- Theme: neon-circuit -->
+<div align="center">
+
+![{{ profile.basic.name | safe_md }}]({{ assets["banner"] }})
+
+</div>
+
+## ⚡ whoami
+
+```typescript
+const {{ profile.basic.github_username | replace("-", "_") }} = {
+  name: "{{ profile.basic.name | safe_md }}",
+{% if profile.basic.professional_title %}  role: "{{ profile.basic.professional_title | safe_md }}",
+{% endif %}
+{% if profile.basic.location %}  location: "{{ profile.basic.location | safe_md }}",
+{% endif %}
+};
+```
+
+---
+
+{% for section_id in sections %}
+{% if section_id == "github_stats" %}
+{% if profile.display.github_stats.enabled and assets.get("github_stats") %}
+## ⚡ Circuit Contribution Matrix
+
+![Circuit Contribution Matrix for @{{ profile.basic.github_username }}]({{ assets["github_stats"] }})
+{% endif %}
+{% else %}
+{{ render_section(section_id, "## ⚡") }}
+{% endif %}
+
+{% endfor %}

@@ -102,6 +102,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#8b949e",
         font_family="Consolas, Liberation Mono, Menlo, monospace",
     ),
+    ThemeName.NEON_CIRCUIT: ThemePalette(
+        bg_start="#090d16",
+        bg_end="#120b2e",
+        border="#00ffa3",
+        title="#7df9ff",
+        subtitle="#00ffa3",
+        accent="#7b5cff",
+        muted="#a5b4fc",
+        font_family="Consolas, Liberation Mono, Menlo, monospace",
+    ),
 }
 
 
