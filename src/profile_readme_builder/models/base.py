@@ -25,6 +25,7 @@ class ThemeName(StrEnum):
     EXECUTIVE_PROFILE = "executive-profile"
     FOUNDER = "founder"
     STUDENT = "student"
+    RESUME_README = "resume-readme"
 
 
 class BuiltInSection(StrEnum):
