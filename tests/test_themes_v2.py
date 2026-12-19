@@ -207,3 +207,42 @@ def test_v2_themes_studio_save_reload_and_cli_consistency(tmp_path: Path) -> Non
     assert cli_res.exit_code == 0
     cli_md = (out_dir / "README.md").read_text(encoding="utf-8")
     assert studio_prev == cli_md
+
+
+def test_v2_themes_handle_long_text_many_projects_and_valid_svg_xml() -> None:
+    """All 5 themes handle long names/titles, >4 projects, and produce valid XML SVGs."""
+    import xml.etree.ElementTree as ET
+
+    from profile_readme_builder.assets import generate_theme_svgs
+    from profile_readme_builder.models import ProjectItem
+
+    long_projects = [
+        ProjectItem(
+            name=f"Project-{idx}-" + ("X" * 20),
+            description="Long description " + ("word " * 25),
+            repository_url=f"https://github.com/long-user/project-{idx}",
+            technology_tags=["Python", "FastAPI", "TypeScript"],
+            featured=(idx < 2),
+        )
+        for idx in range(6)
+    ]
+    profile = ProfileConfig(
+        basic=BasicInfo(
+            name="Alexandra Catherine Montgomery-Wellington",
+            github_username="alex-montgomery",
+            professional_title="Principal Distributed Systems & Platform Architect",
+            location="San Francisco, California, United States",
+        ),
+        projects=long_projects,
+    )
+    for theme in V2_THEMES:
+        themed = profile.model_copy(
+            update={"display": profile.display.model_copy(update={"theme": theme})}
+        )
+        svgs = generate_theme_svgs(themed)
+        assert len(svgs) >= 3
+        for path, svg_text in svgs.items():
+            root = ET.fromstring(svg_text)  # noqa: S314
+            assert root.tag.endswith("svg"), f"{path} is not valid SVG"
+        md = render_readme(themed)
+        assert f"<!-- Theme: {theme.value} -->" in md
