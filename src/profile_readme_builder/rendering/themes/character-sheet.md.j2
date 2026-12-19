@@ -1,0 +1,19 @@
+{% from "standard_sections.md.j2" import render_section with context %}
+<!-- Theme: character-sheet -->
+![{{ profile.basic.name | safe_md }}]({{ assets["banner"] }})
+
+# 🛡️ CHARACTER SHEET: {{ profile.basic.name | safe_md }}
+| Attribute | Value |
+| --- | --- |
+| **Handle** | `@{{ profile.basic.github_username }}` |
+{% if profile.basic.professional_title %}| **Class** | {{ profile.basic.professional_title | safe_md }} |
+{% endif %}
+{% if profile.basic.location %}| **Realm** | {{ profile.basic.location | safe_md }} |
+{% endif %}
+
+---
+
+{% for section_id in sections %}
+{{ render_section(section_id, "## ⚔️") }}
+
+{% endfor %}
