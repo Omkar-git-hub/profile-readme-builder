@@ -22,6 +22,7 @@ runner = CliRunner()
     [
         ThemeName.CODE_PET,
         ThemeName.ACHIEVEMENT_SHELF,
+        ThemeName.CHARACTER_SHEET,
     ],
 )
 def test_phase8_templates(theme: ThemeName, tmp_path: Path) -> None:

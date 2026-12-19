@@ -65,6 +65,7 @@ class ThemeName(StrEnum):
     CHESS_REPLAY = "chess-replay"
     CODE_PET = "code-pet"
     ACHIEVEMENT_SHELF = "achievement-shelf"
+    CHARACTER_SHEET = "character-sheet"
 
 
 class BuiltInSection(StrEnum):
