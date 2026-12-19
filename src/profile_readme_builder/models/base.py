@@ -42,6 +42,7 @@ class ThemeName(StrEnum):
     AI_ENGINEER = "ai-engineer"
     COMPETITIVE_PROGRAMMER = "competitive-programmer"
     OPEN_SOURCE_MAINTAINER = "open-source-maintainer"
+    OSS_BUILDER = "oss-builder"
 
 
 class BuiltInSection(StrEnum):
