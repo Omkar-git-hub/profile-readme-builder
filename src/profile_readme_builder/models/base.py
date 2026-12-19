@@ -30,6 +30,7 @@ class ThemeName(StrEnum):
     CASE_FILE = "case-file"
     FRONT_PAGE = "front-page"
     EVERYTHING_HUB = "everything-hub"
+    EDITORIAL_CARD = "editorial-card"
 
 
 class BuiltInSection(StrEnum):
