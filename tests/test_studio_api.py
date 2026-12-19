@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
+from profile_readme_builder import ThemeName
 from profile_readme_builder.api import create_app
 from profile_readme_builder.api.workspace import StudioWorkspace
 
@@ -27,7 +28,7 @@ def test_studio_profile_validate_save_preview_generate_export(tmp_path: Path) ->
     prof_res = client.get("/api/profile")
     assert prof_res.status_code == 200
     profile = prof_res.json()["profile"]
-    assert len(prof_res.json()["themes"]) == 5
+    assert set(prof_res.json()["themes"]) == {theme.value for theme in ThemeName}
 
     # Validate valid & invalid YAML
     ok_val = client.post("/api/validate", json={"profile": profile})

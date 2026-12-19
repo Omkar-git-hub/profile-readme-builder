@@ -82,3 +82,128 @@ def assert_v2_theme(theme: ThemeName, tmp_path: Path, expected_marker: str) -> N
 def test_v2_themes(theme: ThemeName, marker: str, tmp_path: Path) -> None:
     """Each ProfileForge 2.0 theme renders cleanly across engine, CLI, and Studio."""
     assert_v2_theme(theme, tmp_path, marker)
+
+
+V2_THEMES = [
+    ThemeName.AURA,
+    ThemeName.MAGAZINE,
+    ThemeName.GLASS_NEOFETCH,
+    ThemeName.NEON_CIRCUIT,
+    ThemeName.CASE_STUDY,
+]
+
+
+def test_v2_themes_reflect_yaml_changes_dynamically(tmp_path: Path) -> None:
+    """Modifying profile.yml updates rendered Markdown and SVGs across all 5 v2 themes."""
+    yml_path = tmp_path / "profile.yml"
+    yml_path.write_text(
+        """
+basic:
+  name: "SENTINEL_NAME_ALPHA"
+  github_username: "sentinel-alpha"
+  professional_title: "SENTINEL_TITLE_ALPHA"
+  bio: "SENTINEL_BIO_ALPHA"
+  location: "SENTINEL_LOC_ALPHA"
+skills:
+  programming_languages: ["SENTINEL_LANG_RUST"]
+projects:
+  - name: "SENTINEL_PROJ_OLD"
+    description: "Old project description"
+    technology_tags: ["Rust"]
+    featured: true
+experience:
+  - role: "SENTINEL_ROLE_ALPHA"
+    organization: "SENTINEL_ORG_ALPHA"
+    start_date: "2024-01"
+    current_position: true
+education:
+  - institution: "SENTINEL_UNI_ALPHA"
+    degree: "B.S."
+social:
+  github: "https://github.com/sentinel-alpha"
+display:
+  theme: "aura"
+  custom_sections:
+    - id: "certifications"
+      title: "Certifications"
+      content: "SENTINEL_CERT_ALPHA"
+""",
+        encoding="utf-8",
+    )
+
+    profile_v1 = load_profile(yml_path)
+    for theme in V2_THEMES:
+        out_v1 = render_readme(profile_v1, theme_override=theme)
+        for token in (
+            "SENTINEL_NAME_ALPHA",
+            "sentinel-alpha",
+            "SENTINEL_TITLE_ALPHA",
+            "SENTINEL_PROJ_OLD",
+            "SENTINEL_LANG_RUST",
+            "SENTINEL_ROLE_ALPHA",
+            "SENTINEL_UNI_ALPHA",
+            "SENTINEL_CERT_ALPHA",
+        ):
+            assert token in out_v1, f"{token} missing in {theme.value}"
+
+    # Modify YAML: update name/title/location, swap project, update skills & social
+    yml_path.write_text(
+        """
+basic:
+  name: "SENTINEL_NAME_BETA"
+  github_username: "sentinel-beta"
+  professional_title: "SENTINEL_TITLE_BETA"
+  location: "SENTINEL_LOC_BETA"
+skills:
+  programming_languages: ["SENTINEL_LANG_ZIG"]
+projects:
+  - name: "SENTINEL_PROJ_NEW"
+    description: "New project description"
+    technology_tags: ["Zig"]
+    featured: true
+social:
+  portfolio: "https://sentinel-beta.example.dev"
+display:
+  theme: "case-study"
+""",
+        encoding="utf-8",
+    )
+
+    profile_v2 = load_profile(yml_path)
+    for theme in V2_THEMES:
+        out_v2 = render_readme(profile_v2, theme_override=theme)
+        assert "SENTINEL_NAME_BETA" in out_v2
+        assert "SENTINEL_TITLE_BETA" in out_v2
+        assert "SENTINEL_PROJ_NEW" in out_v2
+        assert "SENTINEL_LANG_ZIG" in out_v2
+        assert "https://sentinel-beta.example.dev" in out_v2
+        assert "SENTINEL_PROJ_OLD" not in out_v2
+        assert "## Education" not in out_v2
+
+
+def test_v2_themes_studio_save_reload_and_cli_consistency(tmp_path: Path) -> None:
+    """Studio save/reload and CLI generate produce consistent output for v2 themes."""
+    client = TestClient(create_app(workspace_dir=tmp_path))
+    profile = client.get("/api/profile").json()["profile"]
+    profile["basic"]["name"] = "STUDIO_SENTINEL_USER"
+    profile["display"]["theme"] = "neon-circuit"
+
+    save_res = client.post("/api/save", json={"profile": profile})
+    assert save_res.status_code == 200
+
+    reloaded = client.get("/api/profile").json()["profile"]
+    assert reloaded["basic"]["name"] == "STUDIO_SENTINEL_USER"
+    assert reloaded["display"]["theme"] == "neon-circuit"
+
+    studio_prev = client.post(
+        "/api/theme", json={"profile": reloaded, "theme": "neon-circuit"}
+    ).json()["markdown"]
+
+    out_dir = tmp_path / "cli_out"
+    cli_res = runner.invoke(
+        cli_app,
+        ["generate", "--config", str(tmp_path / "profile.yml"), "--output-dir", str(out_dir)],
+    )
+    assert cli_res.exit_code == 0
+    cli_md = (out_dir / "README.md").read_text(encoding="utf-8")
+    assert studio_prev == cli_md
