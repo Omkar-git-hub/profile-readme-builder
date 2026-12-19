@@ -40,7 +40,9 @@ def stage_publish_files(
     validate_profile_repo_name(profile, target_repo_dir)
     resolved_target = target_repo_dir.resolve()
     if not resolved_target.is_dir():
-        raise PublishValidationError(f"Target repository directory does not exist: {resolved_target}")
+        raise PublishValidationError(
+            f"Target repository directory does not exist: {resolved_target}"
+        )
 
     readme_src = generated_dir / "README.md"
     if not readme_src.is_file():
