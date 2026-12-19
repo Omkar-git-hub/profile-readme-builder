@@ -75,6 +75,7 @@ def _assert_template_works(theme: ThemeName, tmp_path: Path) -> None:
         ThemeName.FOUNDER,
         ThemeName.STUDENT,
         ThemeName.RESUME_README,
+        ThemeName.CASE_STUDY,
     ],
 )
 def test_phase5_templates(theme: ThemeName, tmp_path: Path) -> None:

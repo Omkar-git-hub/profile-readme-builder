@@ -26,6 +26,7 @@ class ThemeName(StrEnum):
     FOUNDER = "founder"
     STUDENT = "student"
     RESUME_README = "resume-readme"
+    CASE_STUDY = "case-study"
 
 
 class BuiltInSection(StrEnum):
