@@ -1,0 +1,15 @@
+{% from "standard_sections.md.j2" import render_section with context %}
+<!-- Theme: valorant -->
+![{{ profile.basic.name | safe_md }}]({{ assets["banner"] }})
+
+# // AGENT: {{ profile.basic.name | upper | safe_md }}
+{% if profile.basic.professional_title %}
+`ROLE // {{ profile.basic.professional_title | upper | safe_md }}` · `@{{ profile.basic.github_username }}`
+{% endif %}
+
+---
+
+{% for section_id in sections %}
+{{ render_section(section_id, "## //") }}
+
+{% endfor %}
