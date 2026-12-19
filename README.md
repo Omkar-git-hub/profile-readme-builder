@@ -2,8 +2,8 @@
 
 A local-first, forkable, open-source GitHub Profile README Builder configured through a single YAML file.
 
-> **Project Status — Phase 3 Complete (Local Preview Studio)**
-> Phase 3 adds the FastAPI + Vanilla JS Local Preview Studio (`profileforge studio`) for live editing, theme switching, section management, YAML validation/saving, and ZIP download. Optional GitHub API integration and Actions automation will be added in Phase 4.
+> **Project Status — Phase 4 Complete (GitHub Integration, Automation & Release Ready)**
+> All four phases are complete: Pydantic YAML configuration, Jinja2 5-theme rendering engine, `profileforge` CLI, FastAPI Local Preview Studio, optional public GitHub API integration, optional GitHub Actions workflows, and release documentation.
 
 ## Features
 
@@ -70,7 +70,7 @@ pip install -e ".[dev]"
    profileforge export --config profile.example.yml --output output/profile-readme.zip
    ```
 
-See [docs/configuration.md](docs/configuration.md) for the YAML schema, [docs/cli-and-themes.md](docs/cli-and-themes.md) for CLI/themes/ZIP export, and [docs/preview-studio.md](docs/preview-studio.md) for the Local Preview Studio.
+See [docs/configuration.md](docs/configuration.md) for the YAML schema, [docs/cli-and-themes.md](docs/cli-and-themes.md) for CLI/themes/ZIP export, [docs/preview-studio.md](docs/preview-studio.md) for the Local Preview Studio, and [docs/publishing-and-github.md](docs/publishing-and-github.md) for GitHub publishing & Actions.
 
 ## Development & Quality Checks
 
@@ -85,7 +85,7 @@ ruff format --check .
 1. **Phase 1 — Foundation, Configuration & Validation** *(Complete)*
 2. **Phase 2 — Generation Engine, Five Themes & `profileforge` CLI** *(Complete)*
 3. **Phase 3 — Local Preview Studio (FastAPI + Vanilla JS)** *(Complete)*
-4. **Phase 4 — Optional GitHub Integration, Actions & Release** *(Planned)*
+4. **Phase 4 — Optional GitHub Integration, Actions & Release** *(Complete)*
 
 ## License
 
