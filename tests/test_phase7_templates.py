@@ -28,6 +28,7 @@ runner = CliRunner()
         ThemeName.MINECRAFT,
         ThemeName.MARIO,
         ThemeName.VALORANT,
+        ThemeName.BATMAN,
     ],
 )
 def test_phase7_templates(theme: ThemeName, tmp_path: Path) -> None:
