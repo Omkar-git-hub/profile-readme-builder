@@ -552,6 +552,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#d6d3d1",
         font_family="Georgia, Cambria, Times New Roman, serif",
     ),
+    ThemeName.PLAYABLE_SIGNAL: ThemePalette(
+        bg_start="#020617",
+        bg_end="#0f172a",
+        border="#10b981",
+        title="#ecfdf5",
+        subtitle="#34d399",
+        accent="#10b981",
+        muted="#94a3b8",
+        font_family="Consolas, Liberation Mono, Menlo, monospace",
+    ),
 }
 
 
