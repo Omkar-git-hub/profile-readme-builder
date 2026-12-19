@@ -21,6 +21,7 @@ from profile_readme_builder.models.display import (
     SocialLinks,
 )
 from profile_readme_builder.models.portfolio import ProjectItem, SkillsConfig
+from profile_readme_builder.models.profile import ProfileConfig
 
 __all__ = [
     "AboutSection",
@@ -38,6 +39,7 @@ __all__ = [
     "OptionalCleanStr",
     "OptionalSafeHttpUrl",
     "ProfileBaseModel",
+    "ProfileConfig",
     "ProjectItem",
     "SafeHttpUrl",
     "SkillsConfig",
