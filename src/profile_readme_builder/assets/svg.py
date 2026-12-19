@@ -92,6 +92,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#c2410c",
         font_family="Georgia, Cambria, Times New Roman, serif",
     ),
+    ThemeName.GLASS_NEOFETCH: ThemePalette(
+        bg_start="#0d1117",
+        bg_end="#161b22",
+        border="#38bdf8",
+        title="#f0f6fc",
+        subtitle="#7dd3fc",
+        accent="#38bdf8",
+        muted="#8b949e",
+        font_family="Consolas, Liberation Mono, Menlo, monospace",
+    ),
 }
 
 
