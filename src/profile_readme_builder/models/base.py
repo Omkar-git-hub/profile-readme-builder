@@ -33,6 +33,7 @@ class ThemeName(StrEnum):
     EDITORIAL_CARD = "editorial-card"
     EDITORIAL_MAGAZINE = "editorial-magazine"
     MAGAZINE = "magazine"
+    MONOSPACE_CV = "monospace-cv"
 
 
 class BuiltInSection(StrEnum):
