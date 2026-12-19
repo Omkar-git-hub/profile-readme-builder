@@ -60,6 +60,7 @@ class ThemeName(StrEnum):
     STAR_WARS = "star-wars"
     GAME_MODE = "game-mode"
     SNAKE_TRAIL = "snake-trail"
+    SNAKE_EAT_GRAPH = "snake-eat-graph"
 
 
 class BuiltInSection(StrEnum):

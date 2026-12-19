@@ -492,6 +492,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#8b949e",
         font_family="Consolas, Liberation Mono, Menlo, monospace",
     ),
+    ThemeName.SNAKE_EAT_GRAPH: ThemePalette(
+        bg_start="#090d16",
+        bg_end="#064e3b",
+        border="#4ade80",
+        title="#ecfdf5",
+        subtitle="#86efac",
+        accent="#22c55e",
+        muted="#6ee7b7",
+        font_family="Consolas, Liberation Mono, Menlo, monospace",
+    ),
 }
 
 
