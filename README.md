@@ -2,8 +2,8 @@
 
 A local-first, forkable, open-source GitHub Profile README Builder configured through a single YAML file.
 
-> **Project Status — Phase 2 Complete (Generation Engine, Five Themes & `profileforge` CLI)**
-> Phase 2 adds the Jinja2 README rendering engine, five themes (`dark-professional`, `light-professional`, `terminal`, `neon`, `minimal`), theme-aware SVG asset generation, safe ZIP export, and the `profileforge` CLI. The local browser preview studio and optional GitHub API integration will be added in Phases 3–4.
+> **Project Status — Phase 3 Complete (Local Preview Studio)**
+> Phase 3 adds the FastAPI + Vanilla JS Local Preview Studio (`profileforge studio`) for live editing, theme switching, section management, YAML validation/saving, and ZIP download. Optional GitHub API integration and Actions automation will be added in Phase 4.
 
 ## Features
 
@@ -12,7 +12,8 @@ A local-first, forkable, open-source GitHub Profile README Builder configured th
 - **Five selectable themes**: `dark-professional`, `light-professional`, `terminal`, `neon`, `minimal`
 - **Theme-aware SVG assets** (`assets/profile-banner.svg`, `assets/github-stats.svg`) with XML escaping
 - **ZIP export** (`README.md`, `assets/*.svg`, `EXPORT_INSTRUCTIONS.md`) with path traversal protection
-- **`profileforge` CLI**: `init`, `validate`, `generate`, `preview`, `export`
+- **`profileforge` CLI**: `init`, `validate`, `generate`, `preview`, `export`, `studio`
+- **Local Preview Studio**: Browser-based UI (`profileforge studio`) at `http://127.0.0.1:8000`
 
 ## Installation
 
@@ -69,7 +70,7 @@ pip install -e ".[dev]"
    profileforge export --config profile.example.yml --output output/profile-readme.zip
    ```
 
-See [docs/configuration.md](docs/configuration.md) for the YAML schema and [docs/cli-and-themes.md](docs/cli-and-themes.md) for themes, SVG assets, ZIP export, and troubleshooting.
+See [docs/configuration.md](docs/configuration.md) for the YAML schema, [docs/cli-and-themes.md](docs/cli-and-themes.md) for CLI/themes/ZIP export, and [docs/preview-studio.md](docs/preview-studio.md) for the Local Preview Studio.
 
 ## Development & Quality Checks
 
@@ -83,7 +84,7 @@ ruff format --check .
 
 1. **Phase 1 — Foundation, Configuration & Validation** *(Complete)*
 2. **Phase 2 — Generation Engine, Five Themes & `profileforge` CLI** *(Complete)*
-3. **Phase 3 — Local Preview Studio (FastAPI + Vanilla JS)** *(Planned)*
+3. **Phase 3 — Local Preview Studio (FastAPI + Vanilla JS)** *(Complete)*
 4. **Phase 4 — Optional GitHub Integration, Actions & Release** *(Planned)*
 
 ## License
