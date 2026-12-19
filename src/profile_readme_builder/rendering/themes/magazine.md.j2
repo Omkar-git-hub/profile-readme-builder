@@ -1,0 +1,31 @@
+{% from "standard_sections.md.j2" import render_section with context %}
+<!-- Theme: magazine -->
+![{{ profile.basic.name | safe_md }}]({{ assets["banner"] }})
+
+# {{ profile.basic.name | upper | safe_md }} — FEATURE ISSUE
+{% if profile.basic.professional_title %}
+> **Cover Story:** {{ profile.basic.professional_title | safe_md }}{% if profile.basic.location %} · *{{ profile.basic.location | safe_md }}*{% endif %}
+{% endif %}
+
+{% if featured_projects %}
+## Things I Built
+{% for project in featured_projects %}
+> **{{ project.name | safe_md }}** — {{ project.description | safe_md }}
+{% if project.technology_tags %}> *Stack:* {{ project.technology_tags | join(" · ") | safe_md }}{% endif %}
+{% endfor %}
+{% endif %}
+
+---
+
+{% for section_id in sections %}
+{% if section_id == "github_stats" %}
+{% if profile.display.github_stats.enabled and assets.get("github_stats") %}
+## Contribution Digest
+
+![Contribution Digest for @{{ profile.basic.github_username }}]({{ assets["github_stats"] }})
+{% endif %}
+{% else %}
+{{ render_section(section_id, "##") }}
+{% endif %}
+
+{% endfor %}
