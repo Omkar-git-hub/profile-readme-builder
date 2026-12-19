@@ -432,6 +432,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#d6d3d1",
         font_family="Consolas, Liberation Mono, Menlo, monospace",
     ),
+    ThemeName.MARIO: ThemePalette(
+        bg_start="#1d4ed8",
+        bg_end="#1e40af",
+        border="#facc15",
+        title="#ffffff",
+        subtitle="#fef08a",
+        accent="#ef4444",
+        muted="#dbeafe",
+        font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
+    ),
 }
 
 

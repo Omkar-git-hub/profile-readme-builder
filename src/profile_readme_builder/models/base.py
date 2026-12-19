@@ -54,6 +54,7 @@ class ThemeName(StrEnum):
     GAME_NIGHT = "game-night"
     PIXEL_RPG_HUD = "pixel-rpg-hud"
     MINECRAFT = "minecraft"
+    MARIO = "mario"
 
 
 class BuiltInSection(StrEnum):
