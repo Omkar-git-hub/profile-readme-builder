@@ -402,6 +402,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#a5b4fc",
         font_family="Consolas, Liberation Mono, Menlo, monospace",
     ),
+    ThemeName.GAME_NIGHT: ThemePalette(
+        bg_start="#1e1b2e",
+        bg_end="#2d2640",
+        border="#a78bfa",
+        title="#f5f3ff",
+        subtitle="#ddd6fe",
+        accent="#f472b6",
+        muted="#c4b5fd",
+        font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
+    ),
 }
 
 
