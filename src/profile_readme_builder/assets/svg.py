@@ -202,6 +202,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#64748b",
         font_family="Georgia, Cambria, Times New Roman, serif",
     ),
+    ThemeName.EDITORIAL_MAGAZINE: ThemePalette(
+        bg_start="#18181b",
+        bg_end="#09090b",
+        border="#e4e4e7",
+        title="#fafafa",
+        subtitle="#d4d4d8",
+        accent="#f43f5e",
+        muted="#a1a1aa",
+        font_family="Georgia, Cambria, Times New Roman, serif",
+    ),
 }
 
 
