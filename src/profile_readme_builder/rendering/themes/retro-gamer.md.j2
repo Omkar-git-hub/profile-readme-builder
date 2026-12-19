@@ -1,0 +1,19 @@
+{% from "standard_sections.md.j2" import render_section with context %}
+<!-- Theme: retro-gamer -->
+<div align="center">
+
+![{{ profile.basic.name | safe_md }}]({{ assets["banner"] }})
+
+# 🕹️ PLAYER 1: {{ profile.basic.name | upper | safe_md }}
+{% if profile.basic.professional_title %}
+**CLASS:** `{{ profile.basic.professional_title | safe_md }}` · **PRESS START**
+{% endif %}
+
+</div>
+
+---
+
+{% for section_id in sections %}
+{{ render_section(section_id, "## ★") }}
+
+{% endfor %}

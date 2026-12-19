@@ -49,6 +49,7 @@ class ThemeName(StrEnum):
     BLUEPRINT_CAD = "blueprint-cad"
     PLAIN_TERMINAL = "plain-terminal"
     HACKER_TERMINAL = "hacker-terminal"
+    RETRO_GAMER = "retro-gamer"
 
 
 class BuiltInSection(StrEnum):

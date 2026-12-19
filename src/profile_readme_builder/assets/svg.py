@@ -382,6 +382,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#22c55e",
         font_family="Consolas, Liberation Mono, Menlo, monospace",
     ),
+    ThemeName.RETRO_GAMER: ThemePalette(
+        bg_start="#1e1b4b",
+        bg_end="#312e81",
+        border="#facc15",
+        title="#fef08a",
+        subtitle="#fda4af",
+        accent="#f43f5e",
+        muted="#c4b5fd",
+        font_family="Consolas, Liberation Mono, Menlo, monospace",
+    ),
 }
 
 
