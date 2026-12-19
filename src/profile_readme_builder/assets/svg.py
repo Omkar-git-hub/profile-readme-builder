@@ -1,0 +1,170 @@
+"""Safe, theme-aware SVG asset generator for GitHub profile READMEs."""
+
+from dataclasses import dataclass
+from html import escape
+from pathlib import Path
+
+from profile_readme_builder.models import ProfileConfig, ThemeName
+
+
+@dataclass(frozen=True, slots=True)
+class ThemePalette:
+    """Color palette for a theme's generated SVG assets."""
+
+    bg_start: str
+    bg_end: str
+    border: str
+    title: str
+    subtitle: str
+    accent: str
+    muted: str
+    font_family: str
+
+
+THEME_PALETTES: dict[ThemeName, ThemePalette] = {
+    ThemeName.DARK_PROFESSIONAL: ThemePalette(
+        bg_start="#0d1117",
+        bg_end="#161b22",
+        border="#30363d",
+        title="#f0f6fc",
+        subtitle="#8b949e",
+        accent="#58a6ff",
+        muted="#8b949e",
+        font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
+    ),
+    ThemeName.LIGHT_PROFESSIONAL: ThemePalette(
+        bg_start="#ffffff",
+        bg_end="#f6f8fa",
+        border="#d0d7de",
+        title="#1f2328",
+        subtitle="#57606a",
+        accent="#0969da",
+        muted="#6e7781",
+        font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
+    ),
+    ThemeName.TERMINAL: ThemePalette(
+        bg_start="#0a0f0a",
+        bg_end="#111a11",
+        border="#2ea043",
+        title="#3fb950",
+        subtitle="#7ee787",
+        accent="#56d364",
+        muted="#6e9a75",
+        font_family="Consolas, Liberation Mono, Menlo, monospace",
+    ),
+    ThemeName.NEON: ThemePalette(
+        bg_start="#0f0720",
+        bg_end="#1a0b3b",
+        border="#ff2a85",
+        title="#00f5d4",
+        subtitle="#f72585",
+        accent="#7209b7",
+        muted="#b8c0ff",
+        font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
+    ),
+    ThemeName.MINIMAL: ThemePalette(
+        bg_start="#fafafa",
+        bg_end="#fafafa",
+        border="#e5e7eb",
+        title="#111827",
+        subtitle="#4b5563",
+        accent="#111827",
+        muted="#6b7280",
+        font_family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif",
+    ),
+}
+
+
+def _esc(value: str) -> str:
+    """Escape text for safe XML/SVG embedding."""
+    return escape(value, quote=True)
+
+
+def render_header_banner_svg(profile: ProfileConfig) -> str:
+    """Render a theme-compatible SVG header banner for the profile."""
+    palette = THEME_PALETTES[profile.display.theme]
+    name = _esc(profile.basic.name)
+    username = _esc(f"@{profile.basic.github_username}")
+    title = _esc(profile.basic.professional_title or "GitHub Profile")
+    location = _esc(profile.basic.location or "")
+
+    location_svg = (
+        f'<text x="760" y="146" text-anchor="end" fill="{palette.muted}" '
+        f'font-family="{palette.font_family}" font-size="13">{location}</text>'
+        if location
+        else ""
+    )
+
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 180" width="100%" '
+        f'role="img" aria-label="{name} ({username})">\n'
+        "  <defs>\n"
+        '    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">\n'
+        f'      <stop offset="0%" stop-color="{palette.bg_start}" />\n'
+        f'      <stop offset="100%" stop-color="{palette.bg_end}" />\n'
+        "    </linearGradient>\n"
+        "  </defs>\n"
+        '  <rect x="1" y="1" width="798" height="178" rx="12" fill="url(#bg-grad)" '
+        f'stroke="{palette.border}" stroke-width="1.5" />\n'
+        f'  <rect x="32" y="34" width="6" height="112" rx="3" fill="{palette.accent}" />\n'
+        f'  <text x="56" y="74" fill="{palette.title}" font-family="{palette.font_family}" '
+        f'font-size="30" font-weight="700">{name}</text>\n'
+        f'  <text x="56" y="104" fill="{palette.subtitle}" font-family="{palette.font_family}" '
+        f'font-size="17" font-weight="500">{title}</text>\n'
+        f'  <text x="56" y="146" fill="{palette.accent}" font-family="{palette.font_family}" '
+        f'font-size="14" font-weight="600">{username}</text>\n'
+        f"  {location_svg}\n"
+        "</svg>\n"
+    )
+
+
+def render_stats_card_svg(profile: ProfileConfig) -> str:
+    """Render a local GitHub stats configuration summary SVG card (no fabricated metrics)."""
+    palette = THEME_PALETTES[profile.display.theme]
+    stats = profile.display.github_stats
+    username = _esc(f"@{profile.basic.github_username}")
+
+    items: list[str] = []
+    if stats.show_stars:
+        items.append("Stars")
+    if stats.show_forks:
+        items.append("Forks")
+    if stats.show_languages:
+        items.append(f"Top {stats.max_languages} Languages")
+    if stats.show_contributions:
+        items.append("Contributions")
+    if stats.show_streak:
+        items.append("Streak")
+
+    summary = _esc(" • ".join(items) if items else "GitHub Statistics Enabled")
+
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 110" width="100%" '
+        f'role="img" aria-label="GitHub Stats Summary for {username}">\n'
+        f'  <rect x="1" y="1" width="798" height="108" rx="10" fill="{palette.bg_start}" '
+        f'stroke="{palette.border}" stroke-width="1.5" />\n'
+        f'  <text x="28" y="42" fill="{palette.title}" font-family="{palette.font_family}" '
+        f'font-size="18" font-weight="600">GitHub Statistics ({username})</text>\n'
+        f'  <text x="28" y="74" fill="{palette.subtitle}" font-family="{palette.font_family}" '
+        f'font-size="14">{summary}</text>\n'
+        "</svg>\n"
+    )
+
+
+def generate_svg_assets(profile: ProfileConfig, output_dir: Path) -> dict[str, Path]:
+    """Generate required SVG assets under output_dir/assets and return relative paths."""
+    assets_dir = output_dir / "assets"
+    assets_dir.mkdir(parents=True, exist_ok=True)
+
+    generated: dict[str, Path] = {}
+
+    banner_path = assets_dir / "profile-banner.svg"
+    banner_path.write_text(render_header_banner_svg(profile), encoding="utf-8")
+    generated["banner"] = Path("assets/profile-banner.svg")
+
+    if profile.display.is_section_visible("github_stats") and profile.display.github_stats.enabled:
+        stats_path = assets_dir / "github-stats.svg"
+        stats_path.write_text(render_stats_card_svg(profile), encoding="utf-8")
+        generated["github_stats"] = Path("assets/github-stats.svg")
+
+    return generated
