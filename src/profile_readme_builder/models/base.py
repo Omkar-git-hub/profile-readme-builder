@@ -67,6 +67,7 @@ class ThemeName(StrEnum):
     ACHIEVEMENT_SHELF = "achievement-shelf"
     CHARACTER_SHEET = "character-sheet"
     PLAYABLE_SIGNAL = "playable-signal"
+    AQUARIUM = "aquarium"
 
 
 class BuiltInSection(StrEnum):
