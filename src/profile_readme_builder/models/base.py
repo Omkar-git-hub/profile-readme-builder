@@ -24,6 +24,7 @@ class ThemeName(StrEnum):
     CREATIVE_DEVELOPER = "creative-developer"
     EXECUTIVE_PROFILE = "executive-profile"
     FOUNDER = "founder"
+    STUDENT = "student"
 
 
 class BuiltInSection(StrEnum):
