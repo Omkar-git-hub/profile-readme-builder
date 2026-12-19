@@ -482,6 +482,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#94a3b8",
         font_family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif",
     ),
+    ThemeName.SNAKE_TRAIL: ThemePalette(
+        bg_start="#0d1117",
+        bg_end="#0b1f14",
+        border="#39d353",
+        title="#f0f6fc",
+        subtitle="#56d364",
+        accent="#39d353",
+        muted="#8b949e",
+        font_family="Consolas, Liberation Mono, Menlo, monospace",
+    ),
 }
 
 

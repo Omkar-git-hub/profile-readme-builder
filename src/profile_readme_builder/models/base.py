@@ -59,6 +59,7 @@ class ThemeName(StrEnum):
     BATMAN = "batman"
     STAR_WARS = "star-wars"
     GAME_MODE = "game-mode"
+    SNAKE_TRAIL = "snake-trail"
 
 
 class BuiltInSection(StrEnum):
