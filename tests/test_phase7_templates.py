@@ -34,6 +34,7 @@ runner = CliRunner()
         ThemeName.SNAKE_TRAIL,
         ThemeName.SNAKE_EAT_GRAPH,
         ThemeName.PAC_MAN_GRAPH,
+        ThemeName.CHESS_REPLAY,
     ],
 )
 def test_phase7_templates(theme: ThemeName, tmp_path: Path) -> None:

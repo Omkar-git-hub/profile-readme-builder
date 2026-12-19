@@ -62,6 +62,7 @@ class ThemeName(StrEnum):
     SNAKE_TRAIL = "snake-trail"
     SNAKE_EAT_GRAPH = "snake-eat-graph"
     PAC_MAN_GRAPH = "pac-man-graph"
+    CHESS_REPLAY = "chess-replay"
 
 
 class BuiltInSection(StrEnum):

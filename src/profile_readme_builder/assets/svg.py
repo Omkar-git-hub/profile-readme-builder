@@ -512,6 +512,16 @@ THEME_PALETTES: dict[ThemeName, ThemePalette] = {
         muted="#60a5fa",
         font_family="Consolas, Liberation Mono, Menlo, monospace",
     ),
+    ThemeName.CHESS_REPLAY: ThemePalette(
+        bg_start="#1c1917",
+        bg_end="#292524",
+        border="#d6d3d1",
+        title="#fafaf9",
+        subtitle="#e7e5e4",
+        accent="#a8a29e",
+        muted="#78716c",
+        font_family="Georgia, Cambria, Times New Roman, serif",
+    ),
 }
 
 
