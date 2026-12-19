@@ -12,6 +12,7 @@ from profile_readme_builder.models.base import (
     ThemeName,
 )
 from profile_readme_builder.models.basic import AboutSection, BasicInfo
+from profile_readme_builder.models.career import EducationItem, ExperienceItem
 from profile_readme_builder.models.portfolio import ProjectItem, SkillsConfig
 
 __all__ = [
@@ -19,6 +20,8 @@ __all__ = [
     "BasicInfo",
     "BuiltInSection",
     "CleanStrList",
+    "EducationItem",
+    "ExperienceItem",
     "GitHubUsername",
     "NonEmptyStr",
     "OptionalCleanStr",
