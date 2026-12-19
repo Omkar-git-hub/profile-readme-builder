@@ -66,6 +66,7 @@ class ThemeName(StrEnum):
     CODE_PET = "code-pet"
     ACHIEVEMENT_SHELF = "achievement-shelf"
     CHARACTER_SHEET = "character-sheet"
+    PLAYABLE_SIGNAL = "playable-signal"
 
 
 class BuiltInSection(StrEnum):
