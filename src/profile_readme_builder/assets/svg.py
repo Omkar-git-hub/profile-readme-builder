@@ -211,8 +211,8 @@ def _render_aura_svgs(profile: ProfileConfig) -> dict[str, str]:
     skills = _all_skills(profile)[:6]
     skill_chips = _skill_chips_svg(
         skills or ["Engineering"],
-        x_start=32,
-        y=28,
+        x_start=28,
+        y=18,
         bg="#1e1b4b",
         border=p.accent,
         fg=p.title,
@@ -223,7 +223,7 @@ def _render_aura_svgs(profile: ProfileConfig) -> dict[str, str]:
     )
 
     hero = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="100%" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 176" width="100%" '
         f'role="img" aria-label="{name} cinematic profile scene">\n'
         "  <defs>\n"
         '    <linearGradient id="aura-bg" x1="0%" y1="0%" x2="100%" y2="100%">\n'
@@ -232,82 +232,79 @@ def _render_aura_svgs(profile: ProfileConfig) -> dict[str, str]:
         '      <stop offset="100%" stop-color="#0f2942" />\n'
         "    </linearGradient>\n"
         "  </defs>\n"
-        '  <rect width="900" height="220" rx="16" fill="url(#aura-bg)" '
+        '  <rect width="900" height="176" rx="14" fill="url(#aura-bg)" '
         f'stroke="{p.border}" stroke-width="1.5" />\n'
-        '  <circle cx="770" cy="70" r="95" fill="#7c3aed" opacity="0.2" />\n'
-        '  <circle cx="150" cy="185" r="110" fill="#2dd4bf" opacity="0.14" />\n'
-        '  <circle cx="808" cy="110" r="42" fill="#1e1b4b" stroke="#2dd4bf" stroke-width="2" />\n'
-        f'  <text x="808" y="120" text-anchor="middle" fill="{p.accent}" '
-        f'font-family="{p.font_family}" font-size="26" font-weight="700">{initials}</text>\n'
-        f'  <text x="48" y="60" fill="{p.accent}" font-family="{p.font_family}" '
-        f'font-size="12" letter-spacing="3" font-weight="700">EDITORIAL SCENE · @{user}</text>\n'
-        f'  <text x="48" y="114" fill="{p.title}" font-family="{p.font_family}" '
-        f'font-size="38" font-weight="700">{name}</text>\n'
-        f'  <text x="48" y="150" fill="{p.subtitle}" font-family="{p.font_family}" '
-        f'font-size="17">{role} · {loc}</text>\n'
-        f'  <text x="48" y="188" fill="{p.muted}" font-family="{p.font_family}" '
-        f'font-size="13">{len(profile.projects)} featured works</text>\n'
+        '  <circle cx="770" cy="56" r="76" fill="#7c3aed" opacity="0.18" />\n'
+        '  <circle cx="150" cy="148" r="88" fill="#2dd4bf" opacity="0.12" />\n'
+        '  <circle cx="816" cy="88" r="36" fill="#1e1b4b" stroke="#2dd4bf" stroke-width="2" />\n'
+        f'  <text x="816" y="97" text-anchor="middle" fill="{p.accent}" '
+        f'font-family="{p.font_family}" font-size="22" font-weight="700">{initials}</text>\n'
+        f'  <text x="40" y="46" fill="{p.accent}" font-family="{p.font_family}" '
+        f'font-size="11" letter-spacing="2.5" font-weight="700">EDITORIAL SCENE · @{user}</text>\n'
+        f'  <text x="40" y="92" fill="{p.title}" font-family="{p.font_family}" '
+        f'font-size="34" font-weight="700">{name}</text>\n'
+        f'  <text x="40" y="124" fill="{p.subtitle}" font-family="{p.font_family}" '
+        f'font-size="16">{role} · {loc}</text>\n'
+        f'  <text x="40" y="152" fill="{p.muted}" font-family="{p.font_family}" '
+        f'font-size="12">{len(profile.projects)} featured works</text>\n'
         "</svg>\n"
     )
     wordmark = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 72" width="100%" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 52" width="100%" '
         f'role="img" aria-label="{name} wordmark">\n'
-        f'  <rect width="900" height="72" rx="10" fill="#0f172a" stroke="{p.border}" '
+        f'  <rect width="900" height="52" rx="8" fill="#0f172a" stroke="{p.border}" '
         'stroke-opacity="0.5" />\n'
-        f'  <text x="450" y="45" text-anchor="middle" fill="{p.accent}" '
-        'font-family="JetBrains Mono, Consolas, monospace" font-size="22" letter-spacing="6" '
+        f'  <text x="450" y="33" text-anchor="middle" fill="{p.accent}" '
+        'font-family="JetBrains Mono, Consolas, monospace" font-size="19" letter-spacing="5" '
         f'font-weight="700">{_esc(_trunc(profile.basic.name.upper(), 28))}</text>\n'
         "</svg>\n"
     )
     highlights = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 96" width="100%" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 76" width="100%" '
         f'role="img" aria-label="{name} highlights">\n'
-        f'  <rect width="900" height="96" rx="12" fill="{p.bg_start}" stroke="{p.border}" />\n'
-        f'  <text x="32" y="34" fill="{p.accent}" font-family="{p.font_family}" '
-        'font-size="12" letter-spacing="2" font-weight="700">IN THE CURRENT CUT</text>\n'
-        f'  <text x="32" y="66" fill="{p.title}" font-family="{p.font_family}" '
-        f'font-size="16">{_esc(_trunc(" · ".join(skills) or role, 78))}</text>\n'
+        f'  <rect width="900" height="76" rx="10" fill="{p.bg_start}" stroke="{p.border}" />\n'
+        f'  <text x="28" y="28" fill="{p.accent}" font-family="{p.font_family}" '
+        'font-size="11" letter-spacing="2" font-weight="700">IN THE CURRENT CUT</text>\n'
+        f'  <text x="28" y="54" fill="{p.title}" font-family="{p.font_family}" '
+        f'font-size="15">{_esc(_trunc(" · ".join(skills) or role, 78))}</text>\n'
         "</svg>\n"
     )
     stack = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 84" width="100%" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 64" width="100%" '
         f'role="img" aria-label="{name} production palette">\n'
-        f'  <rect width="900" height="84" rx="12" fill="{p.bg_end}" stroke="{p.accent}" '
+        f'  <rect width="900" height="64" rx="10" fill="{p.bg_end}" stroke="{p.accent}" '
         'stroke-opacity="0.6" />\n'
         f"  {skill_chips}\n"
         "</svg>\n"
     )
     projects = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 96" width="100%" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 76" width="100%" '
         f'role="img" aria-label="{name} featured reel">\n'
-        f'  <rect width="900" height="96" rx="12" fill="{p.bg_start}" stroke="{p.border}" />\n'
-        f'  <text x="32" y="34" fill="{p.subtitle}" font-family="{p.font_family}" '
-        'font-size="12" letter-spacing="2" font-weight="700">FEATURED REEL</text>\n'
-        f'  <text x="32" y="66" fill="{p.title}" font-family="{p.font_family}" '
-        f'font-size="16">{proj_names}</text>\n'
+        f'  <rect width="900" height="76" rx="10" fill="{p.bg_start}" stroke="{p.border}" />\n'
+        f'  <text x="28" y="28" fill="{p.subtitle}" font-family="{p.font_family}" '
+        'font-size="11" letter-spacing="2" font-weight="700">FEATURED REEL</text>\n'
+        f'  <text x="28" y="54" fill="{p.title}" font-family="{p.font_family}" '
+        f'font-size="15">{proj_names}</text>\n'
         "</svg>\n"
     )
-    cells = []
-    for col in range(26):
-        for row in range(4):
-            x = 40 + col * 32
-            y = 36 + row * 18
-            color = "#2dd4bf" if (col + row) % 5 == 0 else ("#7c3aed" if row == 1 else "#1e293b")
-            cells.append(f'<rect x="{x}" y="{y}" width="22" height="12" rx="3" fill="{color}" />')
     snake = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 124" width="100%" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 84" width="100%" '
         f'role="img" aria-label="{name} contribution trail">\n'
-        f'  <rect width="900" height="124" rx="12" fill="#0b1021" stroke="{p.border}" />\n'
-        f'  <text x="40" y="24" fill="{p.subtitle}" font-family="{p.font_family}" '
-        f'font-size="12" letter-spacing="1.5" font-weight="700">CONTRIBUTION TRAIL · @{user}'
-        "</text>\n" + "".join(cells) + "\n</svg>\n"
+        f'  <rect width="900" height="84" rx="10" fill="#0b1021" stroke="{p.border}" />\n'
+        f'  <text x="28" y="32" fill="{p.subtitle}" font-family="{p.font_family}" '
+        f'font-size="11" letter-spacing="1.5" font-weight="700">CONTRIBUTION TRAIL · @{user}'
+        "</text>\n"
+        f'  <text x="28" y="58" fill="{p.title}" font-family="{p.font_family}" '
+        f'font-size="14">{len(profile.projects)} projects · '
+        f"{len(skills)} skills configured</text>\n"
+        "</svg>\n"
     )
     chess = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 90" width="100%" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 60" width="100%" '
         f'role="img" aria-label="{name} chess replay">\n'
-        f'  <rect width="900" height="90" rx="12" fill="{p.bg_end}" stroke="{p.border}" />\n'
-        f'  <text x="450" y="52" text-anchor="middle" fill="{p.title}" '
-        'font-family="JetBrains Mono, Consolas, monospace" font-size="16">'
+        f'  <rect width="900" height="60" rx="10" fill="{p.bg_end}" stroke="{p.border}" />\n'
+        f'  <text x="450" y="36" text-anchor="middle" fill="{p.title}" '
+        'font-family="JetBrains Mono, Consolas, monospace" font-size="15">'
         f"1. e4 e5  2. Nf3 Nc6  ·  @{user}</text>\n"
         "</svg>\n"
     )
@@ -328,19 +325,19 @@ def _render_mag_case_svg(project: ProjectItem, index: int) -> str:
     desc = _esc(_trunc(project.description, 96))
     tags = _esc(_trunc(" · ".join(project.technology_tags[:4]) or "Open Source", 64))
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 132" width="100%" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 108" width="100%" '
         f'role="img" aria-label="{title}: {desc}">\n'
-        f'  <rect x="1" y="1" width="898" height="130" rx="10" fill="{p.bg_start}" '
+        f'  <rect x="1" y="1" width="898" height="106" rx="10" fill="{p.bg_start}" '
         f'stroke="{p.border}" stroke-width="1.5" />\n'
-        f'  <rect x="16" y="18" width="4" height="96" rx="2" fill="{p.accent}" />\n'
-        f'  <text x="34" y="42" fill="{p.accent}" font-family="{p.font_family}" '
-        f'font-size="13" font-weight="700">CASE 0{index + 1}</text>\n'
-        f'  <text x="114" y="42" fill="{p.title}" font-family="{p.font_family}" '
-        f'font-size="22" font-weight="700">{title}</text>\n'
-        f'  <text x="34" y="76" fill="{p.subtitle}" font-family="{p.font_family}" '
-        f'font-size="15">{desc}</text>\n'
-        f'  <text x="34" y="108" fill="{p.muted}" font-family="{p.font_family}" '
-        f'font-size="13">{tags}</text>\n'
+        f'  <rect x="14" y="14" width="4" height="80" rx="2" fill="{p.accent}" />\n'
+        f'  <text x="32" y="34" fill="{p.accent}" font-family="{p.font_family}" '
+        f'font-size="12" font-weight="700">CASE 0{index + 1}</text>\n'
+        f'  <text x="104" y="34" fill="{p.title}" font-family="{p.font_family}" '
+        f'font-size="20" font-weight="700">{title}</text>\n'
+        f'  <text x="32" y="64" fill="{p.subtitle}" font-family="{p.font_family}" '
+        f'font-size="14">{desc}</text>\n'
+        f'  <text x="32" y="90" fill="{p.muted}" font-family="{p.font_family}" '
+        f'font-size="12">{tags}</text>\n'
         "</svg>\n"
     )
 
@@ -364,36 +361,37 @@ def _render_magazine_svgs(profile: ProfileConfig) -> dict[str, str]:
 
     svgs: dict[str, str] = {
         "assets/mag-cover.svg": (
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="100%" '
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 176" width="100%" '
             f'role="img" aria-label="{name}: {role}">\n'
-            f'  <rect width="900" height="220" rx="12" fill="{p.bg_start}" '
+            f'  <rect width="900" height="176" rx="12" fill="{p.bg_start}" '
             f'stroke="{p.border}" stroke-width="2" />\n'
-            f'  <line x1="40" y1="62" x2="860" y2="62" stroke="{p.border}" '
+            f'  <line x1="36" y1="50" x2="864" y2="50" stroke="{p.border}" '
             'stroke-opacity="0.4" />\n'
-            f'  <text x="40" y="46" fill="{p.accent}" font-family="{p.font_family}" '
-            f'font-size="13" letter-spacing="3" font-weight="700">ISSUE · @{user.upper()}</text>\n'
-            f'  <text x="40" y="116" fill="{p.title}" font-family="{p.font_family}" '
-            f'font-size="42" font-weight="700">{name}</text>\n'
-            f'  <text x="40" y="154" fill="{p.subtitle}" font-family="{p.font_family}" '
-            f'font-size="18">{role}</text>\n'
-            f'  <text x="40" y="188" fill="{p.muted}" font-family="{p.font_family}" '
-            f'font-size="14">{bio}</text>\n'
+            f'  <text x="36" y="36" fill="{p.accent}" font-family="{p.font_family}" '
+            'font-size="12" letter-spacing="2.5" font-weight="700">'
+            f"ISSUE · @{user.upper()}</text>\n"
+            f'  <text x="36" y="96" fill="{p.title}" font-family="{p.font_family}" '
+            f'font-size="38" font-weight="700">{name}</text>\n'
+            f'  <text x="36" y="128" fill="{p.subtitle}" font-family="{p.font_family}" '
+            f'font-size="17">{role}</text>\n'
+            f'  <text x="36" y="154" fill="{p.muted}" font-family="{p.font_family}" '
+            f'font-size="13">{bio}</text>\n'
             "</svg>\n"
         ),
         "assets/mag-shelf.svg": (
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 68" width="100%" '
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 52" width="100%" '
             f'role="img" aria-label="Things I built">\n'
-            f'  <rect width="900" height="68" rx="8" fill="{p.bg_end}" stroke="{p.border}" />\n'
-            f'  <text x="28" y="42" fill="{p.title}" font-family="{p.font_family}" '
-            'font-size="22" font-weight="700">Things I built</text>\n'
+            f'  <rect width="900" height="52" rx="8" fill="{p.bg_end}" stroke="{p.border}" />\n'
+            f'  <text x="28" y="33" fill="{p.title}" font-family="{p.font_family}" '
+            'font-size="19" font-weight="700">Things I built</text>\n'
             "</svg>\n"
         ),
         "assets/mag-langs.svg": (
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 88" width="100%" '
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 76" width="100%" '
             f'role="img" aria-label="Most used languages">\n'
-            f'  <rect width="900" height="88" rx="10" fill="{p.bg_start}" stroke="{p.border}" />\n'
-            f'  <text x="28" y="28" fill="{p.accent}" font-family="{p.font_family}" '
-            'font-size="12" letter-spacing="2" font-weight="700">MOST USED</text>\n'
+            f'  <rect width="900" height="76" rx="10" fill="{p.bg_start}" stroke="{p.border}" />\n'
+            f'  <text x="28" y="24" fill="{p.accent}" font-family="{p.font_family}" '
+            'font-size="11" letter-spacing="2" font-weight="700">MOST USED</text>\n'
             f"  {skill_chips}\n"
             "</svg>\n"
         ),
@@ -478,21 +476,16 @@ def _render_neon_circuit_svgs(profile: ProfileConfig) -> dict[str, str]:
         "</svg>\n"
     )
     stats = render_stats_card_svg(profile)
-    cells = []
-    for col in range(22):
-        for row in range(3):
-            x = 32 + col * 38
-            y = 44 + row * 16
-            color = "#00ffa3" if (col + row) % 4 == 0 else ("#7b5cff" if row == 1 else "#1e293b")
-            cells.append(f'<rect x="{x}" y="{y}" width="26" height="10" rx="2" fill="{color}" />')
     heatmap = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 104" width="100%" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 82" width="100%" '
         f'role="img" aria-label="Contribution activity for @{user}">\n'
-        f'  <rect width="900" height="104" rx="10" fill="{p.bg_end}" stroke="{p.accent}" />\n'
-        f'  <text x="32" y="28" fill="{p.title}" font-family="{p.font_family}" '
-        f'font-size="13" font-weight="700">NEON ACTIVITY MATRIX · @{user}</text>\n'
-        + "".join(cells)
-        + "\n</svg>\n"
+        f'  <rect width="900" height="82" rx="10" fill="{p.bg_end}" stroke="{p.accent}" />\n'
+        f'  <text x="28" y="30" fill="{p.title}" font-family="{p.font_family}" '
+        f'font-size="12" font-weight="700">NEON ACTIVITY MATRIX · @{user}</text>\n'
+        f'  <text x="28" y="56" fill="{p.subtitle}" font-family="{p.font_family}" '
+        f'font-size="14">{len(profile.projects)} repositories · '
+        f"{len(_all_skills(profile))} skills configured</text>\n"
+        "</svg>\n"
     )
     return {
         "assets/neon-hero.svg": hero,
