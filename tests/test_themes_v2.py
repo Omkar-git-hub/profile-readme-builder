@@ -24,7 +24,7 @@ def assert_v2_theme(theme: ThemeName, tmp_path: Path, expected_marker: str) -> N
     assert f"<!-- Theme: {theme.value} -->" in rendered
     assert expected_marker in rendered
     assert "Example Developer" in rendered
-    assert "assets/" in rendered
+    assert f"username={profile.basic.github_username}" in rendered
 
     minimal = ProfileConfig(
         basic=BasicInfo(
@@ -71,17 +71,50 @@ def assert_v2_theme(theme: ThemeName, tmp_path: Path, expected_marker: str) -> N
 @pytest.mark.parametrize(
     ("theme", "marker"),
     [
-        (ThemeName.AURA, "assets/aura-hero.svg"),
-        (ThemeName.MAGAZINE, "assets/mag-cover.svg"),
-        (ThemeName.GLASS_NEOFETCH, "assets/glass-neofetch.svg"),
-        (ThemeName.NEON_CIRCUIT, "assets/neon-hero.svg"),
-        (ThemeName.CASE_STUDY, "assets/case-hero.svg"),
+        (ThemeName.AURA, "https://www.gitskins.com/api/section/hero?"),
+        (ThemeName.MAGAZINE, "https://www.gitskins.com/api/section/mag-cover?"),
+        (ThemeName.GLASS_NEOFETCH, "https://www.gitskins.com/api/section/glass-neofetch?"),
+        (ThemeName.NEON_CIRCUIT, "https://www.gitskins.com/api/readme-reference/hero?"),
+        (ThemeName.CASE_STUDY, "https://www.gitskins.com/api/section/case-hero?"),
     ],
 )
 def test_v2_themes(theme: ThemeName, marker: str, tmp_path: Path) -> None:
     """Each ProfileForge 2.0 theme renders cleanly across engine, CLI, and Studio."""
     assert len(list(ThemeName)) == 5
     assert_v2_theme(theme, tmp_path, marker)
+
+
+def test_v2_themes_gitskins_variants_and_no_hardcoded_author() -> None:
+    """All five themes include theme-specific GitSkins visuals without hardcoded author data."""
+    profile = load_profile(EXAMPLE_CONFIG)
+    aura_out = render_readme(profile, theme_override=ThemeName.AURA)
+    assert "<picture>" in aura_out
+    assert "mode=light" in aura_out and "mode=dark" in aura_out
+    assert "section/chess?" in aura_out
+
+    mag_out = render_readme(profile, theme_override=ThemeName.MAGAZINE)
+    assert "<picture>" in mag_out
+    assert "section/mag-shelf?" in mag_out
+    assert "section/mag-case?" in mag_out
+
+    glass_out = render_readme(profile, theme_override=ThemeName.GLASS_NEOFETCH)
+    assert "<picture>" in glass_out
+    assert "skillicons.dev/icons" in glass_out
+
+    neon_out = render_readme(profile, theme_override=ThemeName.NEON_CIRCUIT)
+    assert "readme-typing-svg.demolab.com" in neon_out
+    assert "section/stats?" in neon_out
+    assert "section/heatmap?" in neon_out
+
+    case_out = render_readme(profile, theme_override=ThemeName.CASE_STUDY)
+    assert "section/case-proof?" in case_out
+    assert "section/case-chapter?" in case_out
+    assert "section/case-commits?" in case_out
+
+    for out in (aura_out, mag_out, glass_out, neon_out, case_out):
+        assert "be-keb" not in out
+        assert "BekeB" not in out
+        assert "beakportfolio" not in out
 
 
 V2_THEMES = [
