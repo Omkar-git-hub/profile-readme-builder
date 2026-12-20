@@ -2,10 +2,7 @@
 <!-- Theme: glass-neofetch -->
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="{{ gitskins.glass_neofetch.card_light }}" />
-  <img src="{{ gitskins.glass_neofetch.card_dark }}" width="100%" alt="{{ profile.basic.name | safe_md }}{% if profile.basic.professional_title %} — {{ profile.basic.professional_title | safe_md }}{% endif %}: neofetch-style profile card" />
-</picture>
+<img src="assets/glass-neofetch.svg" width="100%" alt="{{ profile.basic.name | safe_md }}{% if profile.basic.professional_title %} — {{ profile.basic.professional_title | safe_md }}{% endif %}: neofetch-style profile card" />
 
 {% if social_items %}
 <p>{% for label, url in social_items %}<a href="{{ url }}">{{ label | safe_md }}</a>{% if not loop.last %} &nbsp;·&nbsp; {% endif %}{% endfor %}</p>

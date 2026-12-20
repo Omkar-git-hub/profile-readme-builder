@@ -24,7 +24,7 @@ def assert_v2_theme(theme: ThemeName, tmp_path: Path, expected_marker: str) -> N
     assert f"<!-- Theme: {theme.value} -->" in rendered
     assert expected_marker in rendered
     assert "Example Developer" in rendered
-    assert f"username={profile.basic.github_username}" in rendered
+    assert "assets/" in rendered
 
     minimal = ProfileConfig(
         basic=BasicInfo(
@@ -71,11 +71,11 @@ def assert_v2_theme(theme: ThemeName, tmp_path: Path, expected_marker: str) -> N
 @pytest.mark.parametrize(
     ("theme", "marker"),
     [
-        (ThemeName.AURA, "https://www.gitskins.com/api/section/hero?"),
-        (ThemeName.MAGAZINE, "https://www.gitskins.com/api/section/mag-cover?"),
-        (ThemeName.GLASS_NEOFETCH, "https://www.gitskins.com/api/section/glass-neofetch?"),
-        (ThemeName.NEON_CIRCUIT, "https://www.gitskins.com/api/readme-reference/hero?"),
-        (ThemeName.CASE_STUDY, "https://www.gitskins.com/api/section/case-hero?"),
+        (ThemeName.AURA, "assets/aura-hero.svg"),
+        (ThemeName.MAGAZINE, "assets/mag-cover.svg"),
+        (ThemeName.GLASS_NEOFETCH, "assets/glass-neofetch.svg"),
+        (ThemeName.NEON_CIRCUIT, "assets/neon-hero.svg"),
+        (ThemeName.CASE_STUDY, "assets/case-hero.svg"),
     ],
 )
 def test_v2_themes(theme: ThemeName, marker: str, tmp_path: Path) -> None:
@@ -84,37 +84,52 @@ def test_v2_themes(theme: ThemeName, marker: str, tmp_path: Path) -> None:
     assert_v2_theme(theme, tmp_path, marker)
 
 
-def test_v2_themes_gitskins_variants_and_no_hardcoded_author() -> None:
-    """All five themes include theme-specific GitSkins visuals without hardcoded author data."""
+def test_v2_themes_no_pro_gitskins_endpoints_and_no_hardcoded_author() -> None:
+    """No Pro-gated GitSkins endpoints or hardcoded author data appear in any theme."""
+    import re
+
+    import httpx
+
     profile = load_profile(EXAMPLE_CONFIG)
-    aura_out = render_readme(profile, theme_override=ThemeName.AURA)
-    assert "<picture>" in aura_out
-    assert "mode=light" in aura_out and "mode=dark" in aura_out
-    assert "section/chess?" in aura_out
-
-    mag_out = render_readme(profile, theme_override=ThemeName.MAGAZINE)
-    assert "<picture>" in mag_out
-    assert "section/mag-shelf?" in mag_out
-    assert "section/mag-case?" in mag_out
-
-    glass_out = render_readme(profile, theme_override=ThemeName.GLASS_NEOFETCH)
-    assert "<picture>" in glass_out
-    assert "skillicons.dev/icons" in glass_out
-
-    neon_out = render_readme(profile, theme_override=ThemeName.NEON_CIRCUIT)
-    assert "readme-typing-svg.demolab.com" in neon_out
-    assert "section/stats?" in neon_out
-    assert "section/heatmap?" in neon_out
-
-    case_out = render_readme(profile, theme_override=ThemeName.CASE_STUDY)
-    assert "section/case-proof?" in case_out
-    assert "section/case-chapter?" in case_out
-    assert "section/case-commits?" in case_out
-
-    for out in (aura_out, mag_out, glass_out, neon_out, case_out):
+    pro_paths = (
+        "section/hero",
+        "section/wordmark",
+        "section/highlights",
+        "section/stack",
+        "section/projects",
+        "section/chess",
+        "section/social",
+        "section/mag-",
+        "section/glass-neofetch",
+        "readme-reference/hero",
+        "section/case-",
+    )
+    external_urls: set[str] = set()
+    for theme in V2_THEMES:
+        out = render_readme(profile, theme_override=theme)
+        for pro_path in pro_paths:
+            assert pro_path not in out, f"{pro_path} found in {theme.value}"
         assert "be-keb" not in out
         assert "BekeB" not in out
         assert "beakportfolio" not in out
+        for url in re.findall(r'<img[^>]+src="(https://[^"]+)"', out):
+            external_urls.add(url.replace("&amp;", "&"))
+
+    assert any("readme-typing-svg.demolab.com" in u for u in external_urls)
+    assert any("skillicons.dev/icons" in u for u in external_urls)
+    assert any("gitskins.com/api/section/stats" in u for u in external_urls)
+
+    # Verify actual external image URLs return valid SVGs without Pro preview watermarks
+    try:
+        with httpx.Client(timeout=15.0, follow_redirects=True) as client:
+            for url in sorted(external_urls):
+                resp = client.get(url)
+                assert resp.status_code == 200, f"{url} returned {resp.status_code}"
+                body_lower = resp.text.lower()
+                assert "pro preview" not in body_lower, f"Pro watermark in {url}"
+                assert "unlock this template" not in body_lower, f"Unlock prompt in {url}"
+    except httpx.HTTPError as exc:
+        pytest.skip(f"External image check skipped due to network error: {exc}")
 
 
 V2_THEMES = [

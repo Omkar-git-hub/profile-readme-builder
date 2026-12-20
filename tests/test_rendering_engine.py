@@ -87,5 +87,5 @@ def test_generate_profile_writes_readme_and_relative_svg_assets(tmp_path: Path) 
     assert result.readme_path.is_file()
     assert (tmp_path / "assets" / "aura-hero.svg").is_file()
     assert (tmp_path / "assets" / "aura-snake.svg").is_file()
-    assert "https://www.gitskins.com/api/section/hero?" in result.readme_content
-    assert "https://www.gitskins.com/api/section/heatmap?" in result.readme_content
+    assert "assets/aura-hero.svg" in result.readme_content
+    assert "assets/aura-snake.svg" in result.readme_content
