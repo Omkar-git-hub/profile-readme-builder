@@ -132,6 +132,27 @@ def test_v2_themes_no_pro_gitskins_endpoints_and_no_hardcoded_author() -> None:
         pytest.skip(f"External image check skipped due to network error: {exc}")
 
 
+def test_v2_native_svgs_are_valid_xml_and_animated() -> None:
+    """All generated SVGs across the 5 themes are valid XML with expected animations."""
+    import xml.etree.ElementTree as ET
+
+    from profile_readme_builder.assets import generate_theme_svgs
+
+    base = load_profile(EXAMPLE_CONFIG)
+    for theme in V2_THEMES:
+        prof = base.model_copy(deep=True)
+        prof.display.theme = theme
+        svgs = generate_theme_svgs(prof)
+        assert svgs
+        for rel_path, content in svgs.items():
+            root = ET.fromstring(content)  # noqa: S314 - parsing locally generated SVG
+            assert root.tag.endswith("svg"), f"{rel_path} is not valid SVG"
+            assert "pro preview" not in content.lower()
+        combined = "\n".join(svgs.values())
+        if theme in (ThemeName.AURA, ThemeName.GLASS_NEOFETCH, ThemeName.NEON_CIRCUIT):
+            assert "<animate" in combined or "<animateTransform" in combined
+
+
 V2_THEMES = [
     ThemeName.AURA,
     ThemeName.MAGAZINE,
