@@ -2,7 +2,11 @@
 <!-- Theme: neon-circuit -->
 <div align="center">
 
-<img src="assets/neon-hero.svg" width="100%" alt="{{ profile.basic.name | safe_md }} profile banner" />
+<img src="{{ gitskins.neon_circuit.hero }}" width="100%" alt="{{ profile.basic.name | safe_md }} profile banner" />
+
+<br/>
+
+<a href="https://github.com/DenverCoder1/readme-typing-svg"><img src="{{ gitskins.neon_circuit.typing_svg }}" alt="" /></a>
 
 <br/>
 
@@ -14,7 +18,7 @@
 
 </div>
 
-<div align="center"><img src="assets/neon-divider.svg" width="100%" alt="Section divider" /></div>
+<div align="center"><img src="{{ gitskins.neon_circuit.divider }}" width="100%" alt="Section divider" /></div>
 
 ## ⚡ whoami
 
@@ -34,13 +38,19 @@ const {{ profile.basic.github_username | replace("-", "_") }} = {
 > {{ (profile.about.description or profile.basic.bio) | safe_md }}
 {% endif %}
 
-<div align="center"><img src="assets/neon-divider.svg" width="100%" alt="Section divider" /></div>
+<div align="center"><img src="{{ gitskins.neon_circuit.divider }}" width="100%" alt="Section divider" /></div>
 
 {% if skill_groups %}
 ## ⚔️ Tech Arsenal
 
 <div align="center">
 
+{% if gitskins.skillicons_url %}
+<img src="{{ gitskins.skillicons_url }}" alt="Tech stack" />
+
+<br/><br/>
+
+{% endif %}
 {% for label, items in skill_groups %}
 **{{ label }}:** {{ items | join(" · ") | safe_md }}
 
@@ -48,7 +58,7 @@ const {{ profile.basic.github_username | replace("-", "_") }} = {
 
 </div>
 
-<div align="center"><img src="assets/neon-divider.svg" width="100%" alt="Section divider" /></div>
+<div align="center"><img src="{{ gitskins.neon_circuit.divider }}" width="100%" alt="Section divider" /></div>
 {% endif %}
 
 {% if profile.projects %}
@@ -86,7 +96,7 @@ const {{ profile.basic.github_username | replace("-", "_") }} = {
 </details>
 {% endif %}
 
-<div align="center"><img src="assets/neon-divider.svg" width="100%" alt="Section divider" /></div>
+<div align="center"><img src="{{ gitskins.neon_circuit.divider }}" width="100%" alt="Section divider" /></div>
 {% endif %}
 
 {% if profile.display.is_section_visible("github_stats") and profile.display.github_stats.enabled %}
@@ -94,22 +104,26 @@ const {{ profile.basic.github_username | replace("-", "_") }} = {
 
 <div align="center">
 
-<img src="assets/neon-stats.svg" width="100%" alt="GitHub stats" />
+<img src="{{ gitskins.neon_circuit.stats }}" width="100%" alt="GitHub stats" />
 
 <br/>
 
-<img src="assets/neon-heatmap.svg" width="100%" alt="Contribution activity" />
+<img src="{{ gitskins.neon_circuit.heatmap_aura }}" width="100%" alt="Contribution activity" />
+
+<br/>
+
+<img src="{{ gitskins.neon_circuit.heatmap_avatar }}" alt="{{ profile.basic.github_username }} heatmap visual" />
 
 </div>
 
-<div align="center"><img src="assets/neon-divider.svg" width="100%" alt="Section divider" /></div>
+<div align="center"><img src="{{ gitskins.neon_circuit.divider }}" width="100%" alt="Section divider" /></div>
 {% endif %}
 
 {% for section_id in sections %}
 {% if section_id not in ["basic", "about", "skills", "projects", "social", "github_stats"] %}
 {{ render_section(section_id, "## ⚡") }}
 
-<div align="center"><img src="assets/neon-divider.svg" width="100%" alt="Section divider" /></div>
+<div align="center"><img src="{{ gitskins.neon_circuit.divider }}" width="100%" alt="Section divider" /></div>
 {% endif %}
 {% endfor %}
 

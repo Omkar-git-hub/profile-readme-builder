@@ -1,17 +1,29 @@
 {% from "standard_sections.md.j2" import render_section with context %}
 <!-- Theme: magazine -->
-<img src="assets/mag-cover.svg" width="100%" alt="{{ profile.basic.name | safe_md }}: {{ (profile.basic.professional_title or 'Magazine') | safe_md }}" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="{{ gitskins.magazine.cover_light }}" />
+  <img src="{{ gitskins.magazine.cover_dark }}" width="100%" alt="{{ profile.basic.name | safe_md }}: {{ (profile.basic.professional_title or 'Magazine') | safe_md }}" />
+</picture>
 
 {% if profile.projects %}
-<img src="assets/mag-shelf.svg" width="100%" alt="Things I built" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="{{ gitskins.magazine.shelf_light }}" />
+  <img src="{{ gitskins.magazine.shelf_dark }}" width="100%" alt="Things I built" />
+</picture>
 
 {% for project in profile.projects[:4] %}
-{% if project.repository_url %}<a href="{{ project.repository_url }}">{% endif %}<img src="assets/mag-case-{{ loop.index0 }}.svg" width="100%" alt="{{ project.name | safe_md }}: {{ project.description | safe_md }}" />{% if project.repository_url %}</a>{% endif %}
+{% if project.repository_url %}<a href="{{ project.repository_url }}">{% endif %}<picture>
+  <source media="(prefers-color-scheme: light)" srcset="{{ gitskins.magazine.cases[loop.index0].light }}" />
+  <img src="{{ gitskins.magazine.cases[loop.index0].dark }}" width="100%" alt="{{ project.name | safe_md }}: {{ project.description | safe_md }}" />
+</picture>{% if project.repository_url %}</a>{% endif %}
 {% endfor %}
 {% endif %}
 
 {% if skill_groups %}
-<img src="assets/mag-langs.svg" width="100%" alt="Most used: {% for label, items in skill_groups %}{{ items | join(', ') | safe_md }}{% if not loop.last %}, {% endif %}{% endfor %}" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="{{ gitskins.magazine.langs_light }}" />
+  <img src="{{ gitskins.magazine.langs_dark }}" width="100%" alt="Most used: {% for label, items in skill_groups %}{{ items | join(', ') | safe_md }}{% if not loop.last %}, {% endif %}{% endfor %}" />
+</picture>
 {% endif %}
 
 {% for section_id in sections %}
