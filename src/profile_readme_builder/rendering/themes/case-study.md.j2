@@ -1,14 +1,14 @@
 {% from "standard_sections.md.j2" import render_section with context %}
 <!-- Theme: case-study -->
-<p align="center"><img src="{{ gitskins.case_study.hero }}" width="100%" alt="{{ profile.basic.name | safe_md }} — {{ (profile.basic.professional_title or 'Case Study') | safe_md }}" /></p>
+<p align="center"><img src="assets/case-hero.svg" width="100%" alt="{{ profile.basic.name | safe_md }} — {{ (profile.basic.professional_title or 'Case Study') | safe_md }}" /></p>
 
 {% if social_items %}
 <p align="center">{% for label, url in social_items %}<a href="{{ url }}"><img src="https://img.shields.io/badge/{{ label | urlencode }}-e3b25b?style=for-the-badge&amp;labelColor=1e1b4b" alt="{{ label | safe_md }}" /></a>{% if not loop.last %} {% endif %}{% endfor %}</p>
 {% endif %}
 
-<p align="center"><img src="{{ gitskins.case_study.proof }}" width="100%" alt="{{ profile.basic.name | safe_md }} on GitHub" /></p>
+<p align="center"><img src="assets/case-proof.svg" width="100%" alt="{{ profile.basic.name | safe_md }} on GitHub" /></p>
 
-<p align="center"><img src="{{ gitskins.case_study.chapters['01'] }}" width="100%" alt="01 About" /></p>
+<p align="center"><img src="assets/case-chapter-01.svg" width="100%" alt="01 About" /></p>
 
 {% if profile.about.description or profile.basic.introduction or profile.basic.bio %}
 {{ (profile.about.description or profile.basic.introduction or profile.basic.bio) | safe_md }}
@@ -17,15 +17,15 @@
 {% endif %}
 
 {% if profile.projects %}
-<p align="center"><img src="{{ gitskins.case_study.chapters['02'] }}" width="100%" alt="02 Selected work" /></p>
+<p align="center"><img src="assets/case-chapter-02.svg" width="100%" alt="02 Selected work" /></p>
 
 {% for project in profile.projects[:4] %}
-<p align="center">{% if project.repository_url %}<a href="{{ project.repository_url }}">{% endif %}<img src="{{ gitskins.case_study.projects[loop.index0] }}" width="100%" alt="{{ project.name | safe_md }}: {{ project.description | safe_md }}" />{% if project.repository_url %}</a>{% endif %}</p>
+<p align="center">{% if project.repository_url %}<a href="{{ project.repository_url }}">{% endif %}<img src="assets/case-project-{{ loop.index }}.svg" width="100%" alt="{{ project.name | safe_md }}: {{ project.description | safe_md }}" />{% if project.repository_url %}</a>{% endif %}</p>
 {% endfor %}
 {% endif %}
 
 {% if skill_groups %}
-<p align="center"><img src="{{ gitskins.case_study.chapters['03'] }}" width="100%" alt="03 Toolkit" /></p>
+<p align="center"><img src="assets/case-chapter-03.svg" width="100%" alt="03 Toolkit" /></p>
 
 <p align="center">
 {% if gitskins.skillicons_url %}
@@ -40,9 +40,9 @@
 {% endif %}
 
 {% if profile.display.is_section_visible("github_stats") and profile.display.github_stats.enabled %}
-<p align="center"><img src="{{ gitskins.case_study.chapters['04'] }}" width="100%" alt="04 Commit log" /></p>
+<p align="center"><img src="assets/case-chapter-04.svg" width="100%" alt="04 Commit log" /></p>
 
-<p align="center"><img src="{{ gitskins.case_study.commits }}" width="100%" alt="{{ profile.basic.name | safe_md }}'s year on GitHub" /></p>
+<p align="center"><img src="assets/case-commits.svg" width="100%" alt="{{ profile.basic.name | safe_md }}'s year on GitHub" /></p>
 {% endif %}
 
 {% for section_id in sections %}
@@ -51,12 +51,12 @@
 {% endif %}
 {% endfor %}
 
-<p align="center"><img src="{{ gitskins.case_study.chapters['05'] }}" width="100%" alt="05 Connect" /></p>
+<p align="center"><img src="assets/case-chapter-05.svg" width="100%" alt="05 Connect" /></p>
 
 {% if social_items %}
 <p align="center">{% for label, url in social_items %}<a href="{{ url }}"><img src="https://img.shields.io/badge/{{ label | urlencode }}-e3b25b?style=for-the-badge&amp;labelColor=1e1b4b" alt="{{ label | safe_md }}" /></a>{% if not loop.last %} {% endif %}{% endfor %}</p>
 {% endif %}
 
-<p align="center"><img src="{{ gitskins.case_study.sign }}" width="100%" alt="{{ profile.basic.name | safe_md }}" /></p>
+<p align="center"><img src="assets/case-sign.svg" width="100%" alt="{{ profile.basic.name | safe_md }}" /></p>
 
 <p align="center"><sub>Case Study · {{ profile.basic.name | safe_md }}</sub></p>

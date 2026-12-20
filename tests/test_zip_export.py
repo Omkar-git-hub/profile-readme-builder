@@ -32,7 +32,7 @@ def test_export_profile_zip_contents_and_integrity(tmp_path: Path) -> None:
 
         readme_text = zf.read("README.md").decode("utf-8")
         assert "<!-- Theme: neon-circuit -->" in readme_text
-        assert "https://www.gitskins.com/api/readme-reference/hero?" in readme_text
+        assert "assets/neon-hero.svg" in readme_text
 
 
 def test_safe_arcname_rejects_traversal_and_absolute_paths() -> None:

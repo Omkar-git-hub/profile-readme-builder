@@ -122,30 +122,12 @@ def _gitskins_url(path: str, params: dict[str, str | int]) -> str:
 
 
 def _build_gitskins_context(profile: ProfileConfig) -> dict[str, Any]:
-    """Build dynamic, URL-encoded GitSkins visual URLs from ProfileConfig."""
+    """Build dynamic, URL-encoded free/public external visual URLs from ProfileConfig."""
     username = profile.basic.github_username
     name = profile.basic.name
     role = profile.basic.professional_title or ""
     location = profile.basic.location or ""
     avatar = profile.basic.avatar_url or ""
-    website = profile.social.portfolio or profile.social.personal_website or ""
-    website_host = re.sub(r"^https?://", "", website).rstrip("/") if website else ""
-
-    base_aura: dict[str, str | int] = {"username": username, "theme": "aurora", "label": name}
-    if avatar:
-        base_aura["avatar"] = avatar
-
-    # Highlights items (top 3 skills or projects)
-    highlight_sources = profile.skills.programming_languages[:3] or [
-        p.name for p in profile.projects[:3]
-    ]
-    highlight_items = "|".join(
-        f"{item}::{'Current focus' if idx == 0 else 'In the active build queue'}"
-        for idx, item in enumerate(highlight_sources)
-    )
-    repos_param = ",".join(
-        _extract_repo_ref(p.name, p.repository_url, username)[0] for p in profile.projects[:4]
-    )
 
     # Skillicons
     all_skills: list[str] = []
@@ -185,207 +167,13 @@ def _build_gitskins_context(profile: ProfileConfig) -> dict[str, Any]:
         }
     )
 
-    mag_cases = [
-        {
-            "light": _gitskins_url(
-                "section/mag-case",
-                {
-                    "username": username,
-                    "i": idx,
-                    "r": _extract_repo_ref(p.name, p.repository_url, username)[1],
-                    "mode": "light",
-                },
-            ),
-            "dark": _gitskins_url(
-                "section/mag-case",
-                {
-                    "username": username,
-                    "i": idx,
-                    "r": _extract_repo_ref(p.name, p.repository_url, username)[1],
-                    "mode": "dark",
-                },
-            ),
-        }
-        for idx, p in enumerate(profile.projects[:4])
-    ]
-
-    case_chapters = {
-        "01": _gitskins_url(
-            "section/case-chapter",
-            {
-                "username": username,
-                "pal": "ink",
-                "n": "01",
-                "t": "About",
-                "s": f"Hello, I'm {name}.",
-            },
-        ),
-        "02": _gitskins_url(
-            "section/case-chapter",
-            {
-                "username": username,
-                "pal": "ink",
-                "n": "02",
-                "t": "Selected work",
-                "s": "Products, not assignments.",
-            },
-        ),
-        "03": _gitskins_url(
-            "section/case-chapter",
-            {
-                "username": username,
-                "pal": "ink",
-                "n": "03",
-                "t": "Toolkit",
-                "s": "The tools I reach for.",
-            },
-        ),
-        "04": _gitskins_url(
-            "section/case-chapter",
-            {
-                "username": username,
-                "pal": "ink",
-                "n": "04",
-                "t": "Commit log",
-                "s": "A year of building.",
-            },
-        ),
-        "05": _gitskins_url(
-            "section/case-chapter",
-            {
-                "username": username,
-                "pal": "ink",
-                "n": "05",
-                "t": "Connect",
-                "s": "Let's build something worth explaining.",
-            },
-        ),
-    }
-    case_projects = [
-        _gitskins_url(
-            "section/case-project",
-            {
-                "username": username,
-                "pal": "ink",
-                "i": idx,
-                "r": _extract_repo_ref(p.name, p.repository_url, username)[1],
-            },
-        )
-        for idx, p in enumerate(profile.projects[:4], start=1)
-    ]
-
     return {
         "skillicons_url": (
             f"https://skillicons.dev/icons?i={quote(skillicons_csv)}&perline=8&theme=dark"
             if skillicons_csv
             else ""
         ),
-        "aura": {
-            "hero_light": _gitskins_url("section/hero", {**base_aura, "mode": "light"}),
-            "hero_dark": _gitskins_url("section/hero", {**base_aura, "mode": "dark"}),
-            "wordmark_light": _gitskins_url(
-                "section/wordmark", {**base_aura, "v": "cinematic-hero-wordmark-1", "mode": "light"}
-            ),
-            "wordmark_dark": _gitskins_url(
-                "section/wordmark", {**base_aura, "v": "cinematic-hero-wordmark-1", "mode": "dark"}
-            ),
-            "highlights_light": _gitskins_url(
-                "section/highlights",
-                {
-                    **base_aura,
-                    "items": highlight_items,
-                    "v": "cinematic-highlights-2",
-                    "mode": "light",
-                },
-            ),
-            "highlights_dark": _gitskins_url(
-                "section/highlights",
-                {
-                    **base_aura,
-                    "items": highlight_items,
-                    "v": "cinematic-highlights-2",
-                    "mode": "dark",
-                },
-            ),
-            "stack_light": _gitskins_url(
-                "section/stack", {**base_aura, "v": "cinematic-stack-2", "mode": "light"}
-            ),
-            "stack_dark": _gitskins_url(
-                "section/stack", {**base_aura, "v": "cinematic-stack-2", "mode": "dark"}
-            ),
-            "projects_light": _gitskins_url(
-                "section/projects",
-                {**base_aura, "repos": repos_param, "v": "cinematic-projects-2", "mode": "light"},
-            ),
-            "projects_dark": _gitskins_url(
-                "section/projects",
-                {**base_aura, "repos": repos_param, "v": "cinematic-projects-2", "mode": "dark"},
-            ),
-            "heatmap_light": _gitskins_url(
-                "section/heatmap",
-                {**base_aura, "style": "snake", "v": "cinematic-snake-1", "mode": "light"},
-            ),
-            "heatmap_dark": _gitskins_url(
-                "section/heatmap",
-                {**base_aura, "style": "snake", "v": "cinematic-snake-1", "mode": "dark"},
-            ),
-            "chess_light": _gitskins_url(
-                "section/chess", {**base_aura, "v": "cinematic-chess-1", "mode": "light"}
-            ),
-            "chess_dark": _gitskins_url(
-                "section/chess", {**base_aura, "v": "cinematic-chess-1", "mode": "dark"}
-            ),
-            "social_light": _gitskins_url(
-                "section/social",
-                {**base_aura, "website": website_host, "mode": "light"},
-            ),
-            "social_dark": _gitskins_url(
-                "section/social",
-                {**base_aura, "website": website_host, "mode": "dark"},
-            ),
-        },
-        "magazine": {
-            "cover_light": _gitskins_url(
-                "section/mag-cover", {"username": username, "avatar": avatar, "mode": "light"}
-            ),
-            "cover_dark": _gitskins_url(
-                "section/mag-cover", {"username": username, "avatar": avatar, "mode": "dark"}
-            ),
-            "shelf_light": _gitskins_url(
-                "section/mag-shelf", {"username": username, "mode": "light"}
-            ),
-            "shelf_dark": _gitskins_url(
-                "section/mag-shelf", {"username": username, "mode": "dark"}
-            ),
-            "cases": mag_cases,
-            "langs_light": _gitskins_url(
-                "section/mag-langs", {"username": username, "mode": "light"}
-            ),
-            "langs_dark": _gitskins_url(
-                "section/mag-langs", {"username": username, "mode": "dark"}
-            ),
-        },
-        "glass_neofetch": {
-            "card_light": _gitskins_url(
-                "section/glass-neofetch",
-                {"username": username, "theme": "github-dark", "avatar": avatar, "mode": "light"},
-            ),
-            "card_dark": _gitskins_url(
-                "section/glass-neofetch",
-                {"username": username, "theme": "github-dark", "avatar": avatar, "mode": "dark"},
-            ),
-        },
         "neon_circuit": {
-            "hero": _gitskins_url(
-                "readme-reference/hero",
-                {
-                    "username": username,
-                    "theme": "neon",
-                    "role": role,
-                    "location": location,
-                    "v": "readme-reference-2",
-                },
-            ),
             "typing_svg": f"https://readme-typing-svg.demolab.com/?{typing_params}",
             "divider": _gitskins_url(
                 "readme-reference/divider",
@@ -402,32 +190,6 @@ def _build_gitskins_context(profile: ProfileConfig) -> dict[str, Any]:
             "heatmap_avatar": _gitskins_url(
                 "section/heatmap",
                 {"username": username, "theme": "neon", "avatar": avatar},
-            ),
-        },
-        "case_study": {
-            "hero": _gitskins_url(
-                "section/case-hero",
-                {
-                    "username": username,
-                    "pal": "ink",
-                    "name": name,
-                    "role": role,
-                    "tag": profile.basic.bio.splitlines()[0][:64] if profile.basic.bio else "",
-                    "where": location,
-                },
-            ),
-            "proof": _gitskins_url("section/case-proof", {"username": username, "pal": "ink"}),
-            "chapters": case_chapters,
-            "projects": case_projects,
-            "commits": _gitskins_url("section/case-commits", {"username": username, "pal": "ink"}),
-            "sign": _gitskins_url(
-                "section/case-sign",
-                {
-                    "username": username,
-                    "pal": "ink",
-                    "name": name,
-                    "tag": role,
-                },
             ),
         },
     }

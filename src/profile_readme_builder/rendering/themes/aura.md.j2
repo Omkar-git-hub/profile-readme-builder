@@ -4,15 +4,9 @@
 
 <p><sub>AN EDITORIAL PROFILE · {{ profile.basic.github_username | upper }}</sub></p>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="{{ gitskins.aura.hero_light }}" />
-  <img src="{{ gitskins.aura.hero_dark }}" width="100%" alt="{{ profile.basic.name | safe_md }} cinematic profile scene" />
-</picture>
+<img src="assets/aura-hero.svg" width="100%" alt="{{ profile.basic.name | safe_md }} cinematic profile scene" />
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="{{ gitskins.aura.wordmark_light }}" />
-  <img src="{{ gitskins.aura.wordmark_dark }}" width="100%" alt="{{ profile.basic.name | safe_md }} animated ASCII name" />
-</picture>
+<img src="assets/aura-wordmark.svg" width="100%" alt="{{ profile.basic.name | safe_md }} animated ASCII name" />
 
 {% if profile.basic.professional_title or profile.basic.location %}
 <p><strong>{{ (profile.basic.professional_title or "") | safe_md }}</strong>{% if profile.basic.professional_title and profile.basic.location %} · {% endif %}{{ (profile.basic.location or "") | safe_md }}</p>
@@ -22,11 +16,6 @@
 {% endif %}
 
 {% if social_items %}
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="{{ gitskins.aura.social_light }}" />
-  <img src="{{ gitskins.aura.social_dark }}" width="100%" alt="{{ profile.basic.name | safe_md }} contact links" />
-</picture>
-
 <p>{% for label, url in social_items %}<a href="{{ url }}">{{ label | safe_md }}</a>{% if not loop.last %} &nbsp;·&nbsp; {% endif %}{% endfor %}</p>
 {% endif %}
 </div>
@@ -44,10 +33,7 @@
 
 <h2>In the current cut</h2>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="{{ gitskins.aura.highlights_light }}" />
-  <img src="{{ gitskins.aura.highlights_dark }}" width="100%" alt="{{ profile.basic.name | safe_md }} cinematic highlights" />
-</picture>
+<img src="assets/aura-highlights.svg" width="100%" alt="{{ profile.basic.name | safe_md }} cinematic highlights" />
 
 <p align="center"><sub>The ideas, experiments, and decisions moving the work forward.</sub></p>
 
@@ -56,10 +42,7 @@
 
 <h2>Production palette</h2>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="{{ gitskins.aura.stack_light }}" />
-  <img src="{{ gitskins.aura.stack_dark }}" width="100%" alt="{{ profile.basic.name | safe_md }} technology stack" />
-</picture>
+<img src="assets/aura-stack.svg" width="100%" alt="{{ profile.basic.name | safe_md }} technology stack" />
 
 <p align="center"><sub>{% for label, items in skill_groups %}{{ items | join(" · ") | safe_md }}{% if not loop.last %} · {% endif %}{% endfor %}</sub></p>
 {% endif %}
@@ -69,10 +52,7 @@
 
 <h2>Featured reel</h2>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="{{ gitskins.aura.projects_light }}" />
-  <img src="{{ gitskins.aura.projects_dark }}" width="100%" alt="{{ profile.basic.name | safe_md }} cinematic project reel" />
-</picture>
+<img src="assets/aura-projects.svg" width="100%" alt="{{ profile.basic.name | safe_md }} cinematic project reel" />
 
 <table width="100%">
 <tr>
@@ -88,17 +68,11 @@
 
 <h2>Contribution trail</h2>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="{{ gitskins.aura.heatmap_light }}" />
-  <img src="{{ gitskins.aura.heatmap_dark }}" width="100%" alt="{{ profile.basic.name | safe_md }} contribution snake" />
-</picture>
+<img src="assets/aura-snake.svg" width="100%" alt="{{ profile.basic.name | safe_md }} contribution snake" />
 
 <h2>Play the next move</h2>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="{{ gitskins.aura.chess_light }}" />
-  <img src="{{ gitskins.aura.chess_dark }}" width="100%" alt="{{ profile.basic.name | safe_md }} chess replay" />
-</picture>
+<img src="assets/aura-chess.svg" width="100%" alt="{{ profile.basic.name | safe_md }} chess replay" />
 {% endif %}
 
 {% for section_id in sections %}
@@ -119,11 +93,6 @@
 <p>I enjoy working with people who care about the details, share the context, and ship something useful.</p>
 
 {% if social_items %}
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="{{ gitskins.aura.social_light }}" />
-  <img src="{{ gitskins.aura.social_dark }}" width="100%" alt="{{ profile.basic.name | safe_md }} contact links" />
-</picture>
-
 <p>{% for label, url in social_items %}<a href="{{ url }}">{{ label | safe_md }}</a>{% if not loop.last %} &nbsp;·&nbsp; {% endif %}{% endfor %}</p>
 {% endif %}
 
