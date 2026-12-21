@@ -153,6 +153,25 @@ def test_v2_native_svgs_are_valid_xml_and_animated() -> None:
             assert "<animate" in combined or "<animateTransform" in combined
 
 
+def test_user_profile_yml_renders_omkar_across_all_five_themes() -> None:
+    """profile.yml renders Omkar-git-hub and resolved avatar across all five themes."""
+    profile_path = REPO_ROOT / "profile.yml"
+    if not profile_path.is_file():
+        pytest.skip("profile.yml not present")
+    profile = load_profile(profile_path)
+    assert profile.basic.github_username == "Omkar-git-hub"
+    assert profile.basic.avatar_url and "avatars.githubusercontent.com" in profile.basic.avatar_url
+
+    for theme in V2_THEMES:
+        out = render_readme(profile, theme_override=theme)
+        assert f"<!-- Theme: {theme.value} -->" in out
+        assert "Omkar Nikam" in out
+        assert "Omkar-git-hub" in out
+        assert "be-keb" not in out
+        assert "BekeB" not in out
+        assert "pv=" not in out
+
+
 V2_THEMES = [
     ThemeName.AURA,
     ThemeName.MAGAZINE,
