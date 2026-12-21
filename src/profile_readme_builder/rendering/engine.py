@@ -127,7 +127,7 @@ def _build_gitskins_context(profile: ProfileConfig) -> dict[str, Any]:
     name = profile.basic.name
     role = profile.basic.professional_title or ""
     location = profile.basic.location or ""
-    avatar = profile.basic.avatar_url or ""
+    avatar = profile.basic.avatar_url or f"https://github.com/{username}.png"
 
     # Skillicons
     all_skills: list[str] = []
